@@ -25,7 +25,7 @@ export const projects: ProjectSummary[] = [
   },
   {
     title: "Adim",
-    status: "Project",
+    status: "In development · Personal project",
     description:
       "I'm building a SwiftUI app for my Turkish-speaking mother to practise Dutch and English.",
     href: "/projects/adim",
@@ -58,6 +58,5 @@ export const previousProjects: ProjectSummary[] = [
       "I worked on Settings and added a live text preview so players could see their chosen text size before returning to the game.",
     href: "/projects/game-companion",
     logoSrc: "/projects/game-companion/gamelogo 1.png",
-    previewAlt: "Game start screen with a pink heart and the word SOCIALITY.",
   },
 ];

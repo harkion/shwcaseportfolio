@@ -1,0 +1,128 @@
+import type { ReactNode } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { projects, previousProjects } from "../data/projects";
+import CaseReveal from "./CaseReveal";
+
+type Fact = { label: string; value: string };
+
+// Project identity stays in projects.ts; each page owns its case-study content.
+export default function CaseStudy({
+  href, facts, introduction, media, children, endDepth = 100,
+}: {
+  href: string;
+  facts: Fact[];
+  introduction?: ReactNode;
+  media?: ReactNode;
+  children: ReactNode;
+  endDepth?: 80 | 100;
+}) {
+  const allProjects = [...projects, ...previousProjects];
+  const index = allProjects.findIndex((project) => project.href === href);
+  const project = allProjects[index];
+  if (!project) throw new Error(`Missing project summary: ${href}`);
+  const next = allProjects[(index + 1) % allProjects.length];
+  const previous = previousProjects.some((item) => item.href === href);
+  const backHref = previous ? "/previous-work" : "/#work";
+  const backLabel = previous ? "Previous work" : "Selected work";
+
+  return (
+    <main className="case-study">
+      <div className={`case-hero${project.previewAlt ? " case-hero--screen" : ""}`}>
+        {project.logoSrc && (
+          <Image src={project.logoSrc} alt={project.previewAlt ?? ""} fill
+            sizes={project.previewAlt ? "(max-width: 1200px) 100vw, 1200px" : "320px"} />
+        )}
+      </div>
+
+      <section className="case-band case-intro" aria-labelledby="project-title">
+        <div className="case-container">
+          <Link className="case-back" href={backHref}>← {backLabel}</Link>
+          <div className="case-columns">
+            <header>
+              <p className="case-depth"><span>0 M</span> Introduction</p>
+              <h1 id="project-title">{project.title}</h1>
+              <p className="case-status">{project.status}</p>
+              <div className="case-lead">{introduction ?? <p>{project.description}</p>}</div>
+              <dl className="case-facts">
+                {facts.map((fact) => (
+                  <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>
+                ))}
+              </dl>
+            </header>
+            <div className="case-intro-media">
+              {media ?? (project.logoSrc && (
+                <div className="case-artwork">
+                  <Image src={project.logoSrc} alt="" fill sizes="(max-width: 800px) 80vw, 480px" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {children}
+
+      <section className="case-band case-onward" aria-labelledby="continue-title">
+        <div className="case-container">
+          <p className="case-depth"><span>−{endDepth} M</span> Continue exploring</p>
+          <div className="case-columns">
+            <div>
+              <h2 id="continue-title">Next project</h2>
+              <Link className="case-next" href={next.href}>
+                <span className="case-next-title">{next.title}</span>
+                <span>{next.status}</span>
+                <span className="case-next-action">View project <span aria-hidden="true">↗</span></span>
+              </Link>
+            </div>
+            <div>
+              <h2>Get in touch</h2>
+              <p>Interested in my work?</p>
+              <Link className="case-back" href="/#contact">Visit the contact section →</Link>
+            </div>
+          </div>
+          <Link className="case-back case-back-bottom" href={backHref}>← {backLabel}</Link>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+export function CaseChapter({ id, depth, label, title, children }: {
+  id: string; depth: 20 | 40 | 60 | 80; label: string; title: string; children: ReactNode;
+}) {
+  return (
+    <section className={`case-band case-depth-${depth}`} aria-labelledby={`${id}-title`}>
+      <div className="case-container">
+        <p className="case-depth"><span>−{depth} M</span> {label}</p>
+        <CaseReveal>
+          <h2 id={`${id}-title`} className="case-chapter-title">{title}</h2>
+          {children}
+        </CaseReveal>
+      </div>
+    </section>
+  );
+}
+
+export function CaseImage({ src, alt, width, height, caption }: {
+  src: string; alt: string; width: number; height: number; caption: string;
+}) {
+  return (
+    <figure className="case-image">
+      <div className="case-image-frame">
+        <Image src={src} alt={alt} width={width} height={height}
+          sizes="(max-width: 800px) 90vw, 580px" />
+      </div>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
+
+export function CaseVideo({ src, label, poster }: { src: string; label: string; poster?: string }) {
+  return (
+    <video className="project-video" controls loop muted playsInline preload="none"
+      src={src} poster={poster} aria-label={label}>
+      <a href={src}>Open {label}</a>
+    </video>
+  );
+}

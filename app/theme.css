@@ -9,6 +9,9 @@
 
   --depth-0: var(--background);
   --depth-20: var(--background);
+  --depth-40: #f5f0e6;
+  --depth-60: #f0ebe4;
+  --depth-80: #ebe6df;
   --depth-50: #f5f0e6;
   --depth-100: #102542;
   --depth-footer: var(--background);
@@ -26,6 +29,9 @@
 
   --depth-0: var(--background);
   --depth-20: #091c2c;
+  --depth-40: #081b2a;
+  --depth-60: #061828;
+  --depth-80: #04121e;
   --depth-50: #061828;
   --depth-100: #030c14;
   --depth-footer: #020810;
