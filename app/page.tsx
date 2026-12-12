@@ -1,38 +1,32 @@
+import ContactLinks, { emailHref } from "./components/ContactLinks";
 import ProjectCard from "./components/ProjectCard";
 import Link from "next/link";
 import { projects } from "./data/projects";
 
 export default function Home() {
   return (
-    <>
-      <main className="home-page">
+    <main className="home-page">
         <section className="hero" aria-labelledby="hero-title">
-          <p className="section-label">Portfolio · Web & mobile development</p>
-
-          <h1 id="hero-title" className="hero-title">
+          <p className="section-label"><span>0 M</span> Portfolio · 2026</p>
+          <h1 id="hero-title" aria-label="Fahri Can Genc" className="hero-title">
             <span>Fahri</span> <span>Can</span> <span>Genc</span>
           </h1>
-
-          <p>
-            I build web and mobile applications with a focus on performance,
-            accessibility, and user experience. I have experience working with
-            various technologies and frameworks, including React, Next.js,
-            Node.js, and Flutter. My goal is to create seamless and engaging
-            digital experiences that meet the needs of users and businesses
-            alike.
-          </p>
-
-          <Link href="#work">Explore My Work ↓</Link>
+          <strong>Web &amp; mobile developer</strong>
+          <p>I build web and mobile experiences, from Flik, an app that helps people choose a meal, to Night Light, a 3D street of nightlife stories created with Studio Krom.</p>
+          <div className="actions"><Link className="cta" href="#work">View work</Link>
+            <Link href="#about">About me</Link></div>
+          <a className="scroll" href="#work">Scroll</a>
         </section>
 
         <section id="work" aria-labelledby="work-title">
-          <h2 id="work-title">Selected work</h2>
-          <p>A selection of my projects and work in progress.</p>
+          <h2 className="section-label" id="work-title"><span>−20 M</span> Selected work</h2>
+
 
           <div className="project-grid">
-            {projects.map((project) => (
+            {projects.map((project, index) => (
               <ProjectCard
                 key={project.href}
+                index={index}
                 title={project.title}
                 status={project.status}
                 description={project.description}
@@ -62,23 +56,17 @@ export default function Home() {
         </section>
 
         <section id="about" aria-labelledby="about-title">
-          <h2 id="about-title">About me</h2>
-          <p>
-            {
-              "I'm Fahri Can Genc, a web and mobile developer interested in building thoughtful, useful digital experiences."
-            }
-          </p>
+          <h2 className="section-label" id="about-title"><span>−50 M</span> About</h2>
+          <p>I’m Fahri Can Genc, a web and mobile developer interested in building thoughtful, useful digital experiences.</p>
+          <Link className="cta" href="#contact">Get in touch</Link>
         </section>
-
         <section id="contact" aria-labelledby="contact-title">
-          <h2 id="contact-title">{"Let's get in touch"}</h2>
-          <p>Contact details coming soon.</p>
+          <p className="section-label"><span>−100 M</span> Contact</p>
+          <h2 id="contact-title">Have something worth building?</h2>
+          <p>I’m open to web and mobile projects, collaborations, and conversations about new ideas.</p>
+          <a className="cta" href={emailHref}>Send an email</a>
+          <ContactLinks />
         </section>
       </main>
-
-      {/* <footer className="site-footer">
-        <p>Fahri Can Genc · Web & mobile developer</p>
-      </footer> */}
-    </>
   );
 }
