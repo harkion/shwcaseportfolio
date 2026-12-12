@@ -10,7 +10,7 @@ export default function ProjectTemplate({ children }: { children: ReactNode }) {
     <motion.div
       className="project-shell"
       initial={false}
-      animate={{ opacity: reduceMotion ? 2 : [0.85, 1] }}
+      animate={{ opacity: reduceMotion ? 1 : [0.85, 1] }}
       transition={{ duration: reduceMotion ? 0 : 0.3 }}
     >
       {children}
