@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Manrope, DM_Sans, JetBrains_Mono } from "next/font/google";
 import "./theme.css";
 import "./globals.css";
 import "./projects.css";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const bodyFont = DM_Sans({
+  variable: "--body-font",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const mono = JetBrains_Mono({
+  variable: "--mono-font",
   subsets: ["latin"],
 });
+
+const heading = Manrope({ variable: "--heading", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Fahri Can Genc | Web & Mobile Developer",
@@ -24,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`dark ${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="en" className={`dark ${bodyFont.variable} ${mono.variable} ${heading.variable}`}>
       <body>
         <SiteHeader />
         {children}
