@@ -1,0 +1,34 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
+import Image from "next/image";
+
+type Props = {
+  project: string;
+  shape?: "hero" | "phone" | "wide";
+  screens: [string, string][];
+};
+
+// Server-rendered: missing exports are guides locally and omitted in production.
+export default function ProjectImages({ project, shape = "wide", screens }: Props) {
+  const items = screens.map(([name, description]) => {
+    const file = `projects/${project}/${name}.png`;
+    const ready = existsSync(path.join(process.cwd(), "public", file));
+    if (!ready && process.env.NODE_ENV !== "development") return null;
+    return (
+      <div key={file} className="export-frame">
+        {ready ? (
+          <Image src={`/${file}`} alt={description} fill
+            sizes={shape === "phone" ? "220px" : "100vw"} />
+        ) : (
+          <div className="export-guide">
+            <small>{shape} · PNG</small>
+            <strong>{description}</strong>
+            <code>{name}.png</code>
+          </div>
+        )}
+      </div>
+    );
+  });
+  if (!items.some(Boolean)) return null;
+  return <div className={`export-row export-${shape}`}>{items}</div>;
+}

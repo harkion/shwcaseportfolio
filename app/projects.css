@@ -168,6 +168,50 @@
   object-fit: contain;
 }
 
+.case-intro .case-columns:has(> .case-intro-media:empty) {
+  grid-template-columns: minmax(0, 40rem);
+}
+.case-intro-media:empty { display: none; }
+
+.export-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.export-frame { position: relative; aspect-ratio: 16 / 10; }
+.export-frame img { object-fit: contain; }
+.export-hero { margin: 0; background: var(--surface); }
+.export-hero .export-frame { aspect-ratio: auto; height: clamp(16rem, 28.5vw, 36rem); }
+.export-phone { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+.export-phone .export-frame {
+  width: min(100%, 13.75rem);
+  justify-self: center;
+  aspect-ratio: 9 / 19.5;
+}
+.case-intro-media .export-phone {
+  max-width: 26rem;
+  margin: 0 0 0 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.export-guide {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  gap: .75rem;
+  padding: .75rem;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--accent);
+  border-radius: 1rem;
+  overflow-wrap: anywhere;
+  font-size: .875rem;
+  overflow: auto;
+}
+.export-guide small { color: var(--accent); text-transform: uppercase; letter-spacing: .12em; }
+.export-guide code { font-size: .75rem; color: var(--text-secondary); }
+
 .project-shell {
   min-height: 70svh;
   background: var(--depth-0);
@@ -387,7 +431,11 @@
   font-weight: 500;
 }
 
+.case-navigation { align-items: stretch; margin-bottom: 3rem; }
+.case-navigation > div { display: flex; flex-direction: column; }
 .case-next {
+  flex: 1;
+  align-content: space-between;
   display: grid;
   gap: 1rem;
   padding: clamp(1.25rem, 3vw, 2rem);
