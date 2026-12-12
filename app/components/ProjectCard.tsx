@@ -9,7 +9,9 @@ export default function ProjectCard({
   href,
   logoSrc,
   previewAlt,
-}: ProjectSummary) {
+  index,
+}: ProjectSummary & { index?: number }) {
+  const [state, category] = status.split(" · ");
   return (
     <article className="project-card">
       <div className="project-preview">
@@ -27,10 +29,13 @@ export default function ProjectCard({
       </div>
 
       <div className="project-content">
-        <p className="project-status">{status}</p>
-        <h3>{title}</h3>
+        {index !== undefined && <small>−{20 + index * 2} M · 0{index + 1}</small>}
+        <div className="card-heading"><h3>{title}</h3>
+          {category && <span className="badge" data-state={state}>{state}</span>}
+        </div>
+        <small>{category ?? state}</small>
         <p>{description}</p>
-        <Link href={href}>Explore {title} →</Link>
+        <Link aria-label={`View project: ${title}`} href={href}>View project</Link>
       </div>
     </article>
   );

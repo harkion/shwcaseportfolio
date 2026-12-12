@@ -28,6 +28,7 @@ export default function CaseStudy({
   const index = allProjects.findIndex((project) => project.href === href);
   const project = allProjects[index];
   if (!project) throw new Error(`Missing project summary: ${href}`);
+  const [status, category] = project.status.split(" · ");
   const prev = allProjects[(index + allProjects.length - 1) % allProjects.length];
   const next = allProjects[(index + 1) % allProjects.length];
   const previous = previousProjects.some((item) => item.href === href);
@@ -61,10 +62,13 @@ export default function CaseStudy({
           <div className="case-columns">
             <header>
               <p className="case-depth">
-                <span>0 M</span> Introduction
+                <span>0 M</span>
               </p>
               <h1 id="project-title">{project.title}</h1>
-              <p className="case-status">{project.status}</p>
+              <div className="case-meta">
+                <span className="badge" data-state={status}>{status}</span>
+                {category}
+              </div>
               <div className="case-lead">
                 {introduction ?? <p>{project.description}</p>}
               </div>

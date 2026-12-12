@@ -30,19 +30,19 @@ export default function FlikPage() {
           ["meal-selection-screen","Meal selection"],
         ]} />}>
       <CaseChapter id="idea" depth={20} label="The idea" title="Making the everyday food decision easier.">
-        <div className="case-columns">
-          <div>
-            <h3>What stays the same?</h3>
-            <p>I designed onboarding around four questions: what dietary restrictions do you have, which cuisines do you like, what is your budget, and do you usually cook or eat out?</p>
-          </div>
-          <div>
-            <h3>What changes by dinner?</h3>
-            <p>A survey with 21 responses informed the mood check. Someone’s dietary restrictions might stay the same for months, but their energy and appetite can change between lunch and dinner. I kept those questions separate.</p>
-          </div>
+        <p>A survey with 21 responses informed the mood check. I separated preferences that stay fairly consistent from questions that can change between lunch and dinner.</p>
+        <div className="idea-facts">
+          <div><h3>The problem</h3><p>Knowing which foods you like doesn’t always tell you what you feel like eating today.</p></div>
+          <div><h3>Intended audience</h3><p>People choosing a meal around their budget, dietary needs and energy.</p></div>
+          <div><h3>My contribution</h3><p>I designed and developed Flik independently.</p></div>
         </div>
-        {moodMedia}
       </CaseChapter>
       <CaseChapter id="app" depth={40} label="Inside the app" title="From a mood to a recipe">
+        <ProjectImages project="flik" shape="phone" screens={[
+          ["home","Flik Home screen"],
+          ["meal","Meal details"],
+          ["recipe","Selected recipe"],
+        ]} />
         <div className="case-columns">
           <div>
             <p>This clip shows the working app. I answer the mood question, choose a meal, and open its recipe.</p>
@@ -50,15 +50,12 @@ export default function FlikPage() {
           </div>
           <CaseVideo src="/projects/flik/demo.mp4" label="Flik walkthrough: from the mood question to a meal and its recipe" />
         </div>
-        <ProjectImages project="flik" shape="phone" screens={[
-          ["home","Flik Home screen"],
-          ["meal","Meal details"],
-          ["recipe","Selected recipe"],
-        ]} />
+
       </CaseChapter>
-      <CaseChapter id="decisions" depth={60} label="Decisions & development" title="Three ways to choose a budget">
+      <CaseChapter id="decisions" depth={60} label="Decisions & development" title="Design decisions">
         <div className="case-columns">
           <div>
+            <h3>Three ways to choose a budget</h3>
             <p>In my design explorations, I compared buttons, a slider, and a swipe interaction for the same three price ranges: €, €€, and €€€. The question was how to make those choices clear before someone touched the screen.</p>
             <p>Buttons put all three prices in view. A slider needs three clear stops; otherwise it looks like someone can choose a value between € and €€. With a swipe, the screen needs a cue that there are other prices to choose from.</p>
             <p>The Figma board shows the button design. With the middle option selected, both the cheaper and more expensive alternatives remain visible. The slider and swipe were design explorations.</p>
@@ -67,8 +64,15 @@ export default function FlikPage() {
             alt="Flik onboarding designs for dietary needs, cuisine preferences, budget, and cooking habits; the budget screen shows three price buttons."
             caption="This Figma board shows the button version of the budget question. The middle price range is selected." />
         </div>
+        <div className="case-columns decision-row">
+          <div>
+            <h3>Development decisions</h3>
+            <p>Onboarding asks about dietary restrictions, cuisine preferences, budget and cooking habits. I kept the mood check separate so it can run again each time someone opens Flik.</p>
+          </div>
+          {moodMedia}
+        </div>
       </CaseChapter>
-      <CaseChapter id="outcome" depth={80} label="Outcome" title="Designed and developed independently.">
+      <CaseChapter id="outcome" depth={80} label="Outcome & reflection" title="Designed and developed independently.">
         <div className="case-columns">
           <div>
             <h3>What I built</h3>

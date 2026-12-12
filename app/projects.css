@@ -194,6 +194,7 @@
   margin: 0 0 0 auto;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+.dark .export-guide, .dark .export-hero, .dark .project-preview { background-color:#0f2c40; }
 .export-guide {
   position: absolute;
   inset: 0;
@@ -203,7 +204,7 @@
   padding: .75rem;
   text-align: center;
   background: var(--surface);
-  border: 1px dashed var(--accent);
+  border: 1px solid color-mix(in srgb,var(--accent) 18%,transparent);
   border-radius: 1rem;
   overflow-wrap: anywhere;
   font-size: .875rem;
@@ -244,12 +245,12 @@
 .case-study > .case-band {
   width: 100%;
   margin: 0;
-  padding-block: clamp(3.5rem, 7vw, 6rem);
+  padding: clamp(3rem, 7vw, 5rem) 0;
   border-top: 1px solid var(--border);
 }
 
 .case-container {
-  width: min(100% - 3rem, 75rem);
+  width: min(100% - 2 * clamp(1rem,4vw,2rem), 71rem);
   margin-inline: auto;
 }
 
@@ -292,7 +293,7 @@
   gap: 0.75rem;
   margin: 0 0 2.5rem;
   color: var(--accent);
-  font-family: var(--font-geist-mono), monospace;
+  font-family: var(--mono-font), monospace;
   font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -311,24 +312,40 @@
 
 .case-study h1 {
   margin: 0 0 1.5rem;
-  font-size: clamp(2.75rem, 6vw, 5rem);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
   line-height: 1.05;
   letter-spacing: -0.045em;
   text-wrap: balance;
 }
 
-.case-study .case-status {
-  display: inline-block;
-  margin: 0 0 1rem;
-  padding: 0.35rem 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: 2rem;
-  color: var(--accent);
-  background: var(--surface);
-  font-size: 0.8125rem;
+.case-meta,.card-heading { display:flex; align-items:center; flex-wrap:wrap; gap:.75rem; color:var(--text-secondary); font-size:.8125rem; }
+.card-heading { justify-content:space-between; margin-block:.6rem; }
+.card-heading h3 { font-size:1.25rem; color:var(--foreground); }
+.badge { display:inline-block; padding:.25rem .5rem; border-radius:1rem; text-transform:uppercase; font:700 .5625rem/1.2 var(--mono-font); letter-spacing:.12em; color:var(--accent); background:color-mix(in srgb,currentColor 12%,transparent); }
+.dark .badge[data-state="Completed"] { color:#45dc99; }
+.dark .badge[data-state^="In "] { color:#ffc05b; }
+.project-content small { color:var(--text-secondary); }
+.project-content small:first-child { font: .6rem var(--mono-font); letter-spacing:.15em; }
+.project-card { display:flex; flex-direction:column; border-radius:.4rem; }
+.project-content { flex:1; display:flex; flex-direction:column; align-items:flex-start; padding:1.5rem; }
+.card-heading { width:100%; }
+.project-content p { font-size:.9rem; }
+.project-content > a,.case-next-action { display:inline-flex; align-items:center; gap:.5rem; width:fit-content; margin-top:auto; padding:.45rem .9rem; background:var(--depth-0); border:1px solid var(--border); border-radius:.5rem; color:var(--foreground); text-decoration:none; font-size:.8125rem; }
+.project-content a::after { background-image:url(/tidal/Icon1.svg); }
+.project-content a:hover,.case-next:hover .case-next-action { text-decoration:underline; }
+.project-grid { gap:1.25rem; }
+@media(min-width:60rem) {
+  .project-grid .project-card:not(:first-child) .project-preview { aspect-ratio:4/3; }
 }
+.case-study .case-depth { font-size:.625rem; letter-spacing:.2em; }
+.case-intro .case-depth { margin-bottom:1.25rem; }
+.case-intro .case-back { color:var(--text-secondary); font-size:.8125rem; }
+.case-intro .case-facts > div { grid-template-columns:min(38%,9rem) 1fr; font-size:.875rem; margin-bottom:.65rem; }
+.case-intro .case-facts dt { font-size:.625rem; }
+
 
 .case-lead {
+  margin-top: 1.5rem;
   font-size: 1.125rem;
 }
 
@@ -348,7 +365,7 @@
 
 .case-facts dt {
   color: var(--text-secondary);
-  font-family: var(--font-geist-mono), monospace;
+  font-family: var(--mono-font), monospace;
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -412,12 +429,12 @@
 .case-study .case-columns p:first-child { margin-top: 0; }
 .case-study .project-video { margin-top: 0; }
 .case-depth-20 { background: var(--depth-20); }
-.case-depth-40 { background: var(--depth-40); }
-.case-depth-60 { background: var(--depth-60); }
-.case-depth-80 { background: var(--depth-80); }
+.case-depth-40 { background: var(--depth-0); }
+.case-depth-60 { background: var(--depth-20); }
+.case-depth-80 { background: var(--depth-0); }
 
 .case-onward {
-  background: var(--depth-100);
+  background-color: var(--depth-100);
   color: var(--text-on-depth-100);
 }
 
@@ -439,7 +456,8 @@
   display: grid;
   gap: 1rem;
   padding: clamp(1.25rem, 3vw, 2rem);
-  border: 1px solid currentColor;
+  border: 1px solid #ffffff1a;
+  background:#ffffff0a;
   border-radius: 0.5rem;
   text-decoration: none;
   transition: background-color 180ms ease;
@@ -447,7 +465,22 @@
 
 .case-next:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
 .case-next-title { font-size: 1.5rem; font-weight: 600; }
-.case-next-action { text-decoration: underline; text-underline-offset: 0.3em; }
+.case-next .case-next-action { color:var(--depth-100); background:var(--text-on-depth-100); }
+.case-onward h2,.idea-facts h3 { font:600 .65rem var(--mono-font); text-transform:uppercase; letter-spacing:.15em; }
+.case-depth-80 .case-chapter-title { font-size:1.125rem; max-width:none; }
+.idea-facts,.decision-row { border-top:1px solid var(--border); margin-top:3rem; padding-top:2rem; }
+.idea-facts { display:grid; gap:1.5rem; }
+.idea-facts h3 { color:var(--text-secondary); }
+.case-study .idea-facts p { font-size:.9rem; }
+.case-depth-40 .export-phone { margin:0 0 3rem; }
+@media(min-width:50rem) {
+  .idea-facts { grid-template-columns:repeat(3,1fr); }
+  .case-depth-20 .case-chapter-title { font-size:2.25rem; }
+  .case-depth-20 .case-container > div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:4rem; }
+  .case-depth-20 .case-container > div > :not(:first-child,:nth-child(2)), .case-depth-20 .case-container > div > .case-columns { grid-column:1/-1; }
+  .case-depth-20 .case-container > div > p { margin:0; }
+}
+
 .case-back-bottom { margin-top: 3rem; }
 
 @media (min-width: 50rem) {
