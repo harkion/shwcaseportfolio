@@ -18,7 +18,7 @@ export const projects: ProjectSummary[] = [
   },
   {
     title: "Night Light",
-    status: "Krom Studio",
+    status: "Completed · Studio Krom",
     description: "A team project with Krom Studio exploring the question “Who Owns the Night?” through nightlife stories on a 3D street.",
     href: "/projects/who-owns-the-night",
     logoSrc: "/projects/who-owns-the-night/night light logo.png",
