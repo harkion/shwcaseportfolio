@@ -1,3 +1,4 @@
+import ProjectImages from "../../components/ProjectImages";
 import type { Metadata } from "next";
 import CaseStudy, { CaseChapter } from "../../components/CaseStudy";
 
@@ -9,22 +10,47 @@ export const metadata: Metadata = {
 export default function GameCompanionPage() {
   return (
     <CaseStudy href="/projects/game-companion"
+      hero={<ProjectImages project="game-companion" shape="hero" screens={[
+          ["hero","Game setup and avatar selection"],
+        ]} />}
       facts={[
         { label: "Project type", value: "Group project" },
         { label: "My contribution", value: "Flow sketches, Figma designs & Settings" },
         { label: "Technology", value: "Flutter" },
       ]}>
       <CaseChapter id="flows" depth={20} label="The idea" title="Making the game flows clearer">
-        <p>I sketched missing flows and explored the designs in Figma, including creating or joining a game, choosing an avatar, and adjusting settings.</p>
+        <p>I started on paper, sketching the steps missing from the game setup. I then explored two paths in Figma: creating a game and joining one that someone else had already started. I also worked on avatar selection and Settings.</p>
       </CaseChapter>
       <CaseChapter id="settings" depth={40} label="Inside the app" title="Making text size easier to judge">
-        <p>I built the Settings screen from my Figma design. The text-size control let players change the setting, but it was not clear how large the text would look. I added sample text that resized in place so players could judge the result before leaving Settings.</p>
+        <div className="case-columns">
+          <div>
+            <h3>The first version</h3>
+            <p>I built Settings from my Figma design. Players could change the text size, but they had to return to the game to see whether they could comfortably read it.</p>
+          </div>
+          <div>
+            <h3>A live preview</h3>
+            <p>I added a sample of text beside the control. As players adjusted the size, the sample changed with it. They could compare sizes without leaving Settings.</p>
+          </div>
+        </div>
+        <ProjectImages project="game-companion" shape="wide" screens={[
+          ["settings","Settings with the default text size"],
+          ["preview","Live preview with larger text"],
+        ]} />
       </CaseChapter>
       <CaseChapter id="testing" depth={60} label="Testing" title="Hands-on testing at HAN University">
-        <p>I prepared a Flutter debug build for the hands-on session. The team observed that double-click selection was unclear and avatars became crowded with larger groups.</p>
+        <p>I prepared a Flutter debug build so people at HAN University could try the game themselves. During the session, our team saw two problems with avatar selection.</p>
       </CaseChapter>
-      <CaseChapter id="reflection" depth={80} label="Reflection" title="Separating findings from fixes">
-        <p>The session identified issues to address. The observations above are testing findings, not claims that those issues were resolved.</p>
+      <CaseChapter id="reflection" depth={80} label="Testing findings" title="Choosing an avatar in a group">
+        <div className="case-columns">
+          <div>
+            <h3>Confirming a choice</h3>
+            <p>Players didn’t always realise they needed to double-click to select an avatar. Seeing an avatar and knowing how to confirm it were two different problems.</p>
+          </div>
+          <div>
+            <h3>Making room for more players</h3>
+            <p>As groups grew, the avatars became crowded. A useful follow-up would be to compare the same screen with small and large groups and see when it becomes hard to tell players apart.</p>
+          </div>
+        </div>
       </CaseChapter>
     </CaseStudy>
   );
