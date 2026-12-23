@@ -1,15 +1,17 @@
+import ScreenCarousel from "./ScreenCarousel";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import Image from "next/image";
 
 type Props = {
   project: string;
+  carousel?: string;
   shape?: "phone" | "tablet" | "wide";
   screens: [string, string, string?][];
 };
 
 // Server-rendered: missing exports are guides locally and omitted in production.
-export default function ProjectImages({ project, shape = "wide", screens }: Props) {
+export default function ProjectImages({ project, carousel, shape = "wide", screens }: Props) {
   const items = screens.map(([name, description, caption]) => {
     const file = `projects/${project}/${name}.png`;
     const ready = existsSync(path.join(process.cwd(), "public", file));
@@ -33,5 +35,10 @@ export default function ProjectImages({ project, shape = "wide", screens }: Prop
     );
   });
   if (!items.some(Boolean)) return null;
+  if (carousel && items.filter(Boolean).length > 1) {
+    return <ScreenCarousel label={carousel}>{items.map((item, i) => item && (
+      <div key={screens[i][0]} className={`export-row export-${shape}`}>{item}</div>
+    ))}</ScreenCarousel>;
+  }
   return <div className={`export-row export-${shape}`}>{items}</div>;
 }

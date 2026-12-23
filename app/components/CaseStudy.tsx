@@ -209,20 +209,23 @@ export function CaseVideo({
   src,
   label,
   poster,
+  autoPlay = false,
 }: {
   src: string;
   label: string;
   poster?: string;
+  autoPlay?: boolean;
 }) {
   return (
     <div className="video-device" data-device="phone">
       <video
         className="project-video"
         controls
+        autoPlay={autoPlay}
         loop
         muted
         playsInline
-        preload="none"
+        preload={autoPlay ? "auto" : "none"}
         src={src}
         poster={poster}
         aria-label={label}
