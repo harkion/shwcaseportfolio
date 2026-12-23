@@ -125,31 +125,11 @@
   line-height: 1.6;
 }
 
-/* A CSS bezel leaves the screen content and native playback controls intact. */
-[data-device] {
-  --bezel: 6px;
-  position: relative;
-  background: #101216;
-  border: var(--bezel) solid #101216;
-  box-shadow: 0 0 0 1px #636971, 0 0 0 2px #282d34, 0 12px 26px #0002;
-}
-[data-device="phone"] { border-radius: 14% / 6.5%; }
-[data-device="tablet"] { --bezel: 12px; border-radius: 7% / 5%; }
-[data-device="wide"] { --bezel: 8px; border-radius: 12px 12px 4px 4px; }
-[data-device="wide"]::after {
-  content: "";
-  position: absolute;
-  inset: 100% -7% auto;
-  margin-top: var(--bezel);
-  height: clamp(6px, .75vw, 12px);
-  border-radius: 1px 1px 12px 12px;
-  background: linear-gradient(90deg,#636971,#bbc2ca 4%,#9098a3 45%,#555d66 46% 54%,#9098a3 55%,#bbc2ca 96%,#636971);
-}
-.export-tablet .export-frame { aspect-ratio: 1668 / 2420; max-width: 24rem; margin-inline:auto; }
-.export-tablet img { border-radius: 4% / 3%; }
-.export-wide [data-device] { width:88%; margin:0 auto 1.75rem; }
+.export-tablet .export-frame { max-width: 24rem; margin-inline:auto; }
+
+.export-wide [data-device] { width:100%; margin:0 auto 1.75rem; }
 .video-device { width:min(100%, 19rem, 34svh); margin:0 auto 2rem; }
-.project-video { display:block; width:100%; aspect-ratio:460/996; border-radius:12% / 5.5%; object-fit:contain; }
+
 .case-repo { display:inline-block; margin-top:1rem; font-size:.875rem; }
 
 .case-figure {
@@ -195,8 +175,8 @@
 }
 .export-row figure { margin:0; min-width:0; }
 .export-row figcaption { margin-top:1rem; color:var(--text-secondary); font-size:.875rem; }
-.export-phone .export-frame img { border-radius:12% / 5.5%; }
-.export-frame { position: relative; aspect-ratio: 16 / 10; }
+
+.export-frame:not([data-device]) { aspect-ratio: 16 / 10; }
 .export-frame img { object-fit: contain; }
 
 
@@ -204,7 +184,7 @@
 .export-phone .export-frame {
   width: min(100%, 13.75rem);
   margin-inline:auto;
-  aspect-ratio: 9 / 19.5;
+
 }
 .case-intro-media .export-phone {
   max-width: 26rem;
@@ -254,7 +234,7 @@
 }
 
 .case-hero--screen { display:grid; place-items:center; }
-.portfolio-device { width:min(82%,40vw,48rem); aspect-ratio:2932/1800; }
+.portfolio-device { width:min(82%,40vw,48rem);  }
 @media (max-width:48rem) {
   .portfolio-device { width:min(82%,23rem); }
 }
@@ -266,10 +246,10 @@
 }
 .street-screen {
   display: block;
-  width: min(88%,42rem);
+  width: min(100%,50rem);
   margin: 0 auto 1rem;
 }
-.street-screen img { display:block; width:100%; height:auto; }
+
 .street-tour { display:grid; gap:clamp(3rem,6vw,6rem); }
 .street-tour figure {
   margin: 0;
@@ -585,9 +565,6 @@
 .device-hero .export-tablet { width: calc(var(--screen) * 1.5); }
 .device-hero .export-row:first-child { transform: rotate(-6deg) scale(.86); }
 .device-hero .export-row:last-child { transform: rotate(6deg) scale(.86); }
-.device-hero [data-device] { --bezel: clamp(3px, .6vw, 7px); }
-.export-wide .export-frame { aspect-ratio: 1024 / 690; }
-.export-wide img { object-fit: cover; }
 
 @media (prefers-reduced-motion:no-preference) {
   /* Animate inside the tilted wrappers so the resting angles stay intact. */
@@ -602,46 +579,58 @@
   to { opacity:1; transform:translateY(0); }
 }
 
-/* Polished metal rim, black glass and side controls. */
-:is([data-device="phone"], [data-device="tablet"]) {
-  background: #070809;
-  border-color: #070809;
-  box-shadow: 0 0 0 1px #343639, 0 0 0 2px #c5c6c7, 0 0 0 3px #64696f,
-    0 0 0 4px #202326, 0 16px 28px -8px #0006;
+/* Keep media inside the PNG's transparent screen, including Next Image fill. */
+[data-device] {
+  position: relative;
+  isolation: isolate;
 }
-[data-device="phone"] { border-radius: 16% / 7.4%; }
-[data-device="phone"]::before, [data-device="tablet"]::before {
+[data-device]::after {
   content: "";
   position: absolute;
-  inset: 20% calc(100% + var(--bezel) + 3px) 57% auto;
-  width: 3px;
-  background: linear-gradient(#96989c 15%,transparent 15% 30%,#96989c 30% 60%,transparent 60% 70%,#96989c 70%);
-  border-radius: 2px;
+  inset: 0;
+  background: var(--frame) center / 100% 100% no-repeat;
+  pointer-events: none;
+  z-index: 1;
 }
-[data-device="phone"]::after {
-  content:"";
-  position:absolute;
-  top:30%;
-  left:calc(100% + var(--bezel) + 3px);
-  width:3px;
-  height:12%;
-  background:#96989c;
-  border-radius:2px;
+[data-device="phone"] {
+  --frame: url("/devices/iphone-silver.png");
+  --screen-x: 5.2%;
+  --screen-y: 2.4%;
+  --corners: 14% / 6.5%;
+  aspect-ratio: 450 / 920;
 }
-.export-phone .export-frame img, .project-video, .design-screen svg {
-  border-radius: 14% / 6.5%;
+html:not(.dark) [data-device="phone"], .device-hero .export-row:nth-child(2) [data-device="phone"] {
+  --frame: url("/devices/iphone.png");
 }
-.export-tablet .export-frame { border-radius: 7% / 5%; }
-.export-tablet .export-frame::after {
-  content:"";
-  position:absolute;
-  top:50%;
-  right:calc(-.5 * var(--bezel));
-  width:4px;
-  height:4px;
-  transform:translateX(50%);
-  border-radius:50%;
-  background:#253852;
+[data-device="tablet"] {
+  --frame: url("/devices/ipad.png");
+  --screen-x: 5.5%;
+  --screen-y: 4%;
+  --corners: 4% / 3%;
+  aspect-ratio: 940 / 1320;
+}
+[data-device="tablet"]::after {
+  width: 140.4255%;
+  height: 71.2121%;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+[data-device="wide"] {
+  --frame: url("/devices/macbook.png");
+  --screen-x: 10.75%;
+  --screen-y: 10.85%;
+  --corners: 2% 2% 0 0;
+  aspect-ratio: 1930 / 1270;
+}
+[data-device] > :is(img, video, svg) {
+  position: absolute;
+  /* Override the inline dimensions applied by Next's fill prop. */
+  inset: var(--screen-y) var(--screen-x) !important;
+  width: calc(100% - 2 * var(--screen-x)) !important;
+  height: calc(100% - 2 * var(--screen-y)) !important;
+  border-radius: var(--corners);
+  background: black;
+  object-fit: contain;
 }
 .screen-carousel {
   width:100%;
@@ -674,7 +663,18 @@
 }
 .screen-controls button:is(:hover,:focus-visible) { border-color:currentColor; }
 .design-screen { margin:auto; }
-.design-screen svg { display:block; width:100%; overflow:hidden; }
+.design-screen svg { overflow:hidden; }
+.screen-carousel figcaption, .street-demo figcaption {
+  max-width:42ch;
+  margin:1.25rem auto 0;
+  color:var(--text-secondary);
+  font-size:.9rem;
+  line-height:1.6;
+}
+.workout-flow .screen-carousel { margin:0; }
+.street-demo { margin:2rem 0 4rem; text-align:center; }
+
+.street-demo figcaption { max-width:64ch; margin-top:2rem; }
 
 
 .flik-hero {
@@ -698,14 +698,3 @@
   height: 90.3%;
   border-radius: 15% / 7%;
 }
-.screen-carousel figcaption, .street-demo figcaption {
-  max-width:42ch;
-  margin:1.25rem auto 0;
-  color:var(--text-secondary);
-  font-size:.9rem;
-  line-height:1.6;
-}
-.workout-flow .screen-carousel { margin:0; }
-.street-demo { margin:2rem 0 4rem; text-align:center; }
-.street-demo video { display:block; width:100%; aspect-ratio:1280/794; }
-.street-demo figcaption { max-width:64ch; margin-top:2rem; }
