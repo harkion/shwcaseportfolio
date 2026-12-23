@@ -1,17 +1,53 @@
 "use client";
 
-import { Children, useRef, useState, type ReactNode } from "react";
+import { Children, useEffect, useRef, useState, type ReactNode } from "react";
 
 export default function ScreenCarousel({ label, children }: { label: string; children: ReactNode }) {
   const slides = Children.toArray(children);
   const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState<boolean | null>(null);
+  const [visible, setVisible] = useState(false);
+  const container = useRef<HTMLDivElement>(null);
+  const count = slides.length;
+
+  useEffect(() => {
+    const element = container.current;
+    if (!element) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const observer = new IntersectionObserver(([entry]) => {
+      setVisible(entry.isIntersecting);
+      setPlaying(current => current ?? !reduced.matches);
+    });
+    function stopIfReduced() {
+      if (reduced.matches) setPlaying(false);
+    }
+    observer.observe(element);
+    reduced.addEventListener("change", stopIfReduced);
+    return () => {
+      observer.disconnect();
+      reduced.removeEventListener("change", stopIfReduced);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!playing || !visible) return;
+    const timer = window.setInterval(() => {
+      if (!document.hidden && !container.current?.matches(":hover")) setIndex(i => (i + 1) % count);
+    }, 6000);
+    return () => window.clearInterval(timer);
+  }, [playing, visible, count]);
+
   const start = useRef<number | null>(null);
   function move(step: number) {
+    setPlaying(false);
     setIndex(i => (i + step + slides.length) % slides.length);
   }
 
   return (
-    <div className="screen-carousel" role="region" aria-label={label} aria-roledescription="carousel"
+    <div ref={container} className="screen-carousel" role="region" aria-label={label} aria-roledescription="carousel"
+      onFocus={event => {
+        if (event.target.matches(":focus-visible")) setPlaying(false);
+      }}
       onKeyDown={event => {
         if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
           event.preventDefault();
@@ -27,7 +63,7 @@ export default function ScreenCarousel({ label, children }: { label: string; chi
       }}>
       <div className="screen-controls">
         <button type="button" aria-label="Previous screen" onClick={() => move(-1)}>←</button>
-        <span aria-live="polite" aria-atomic="true">{index + 1} / {slides.length}</span>
+        <span aria-live={playing ? "off" : "polite"} aria-atomic="true">{index + 1} / {slides.length}</span>
         <button type="button" aria-label="Next screen" onClick={() => move(1)}>→</button>
       </div>
       {slides[index]}
