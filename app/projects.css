@@ -675,6 +675,29 @@
 .screen-controls button:is(:hover,:focus-visible) { border-color:currentColor; }
 .design-screen { margin:auto; }
 .design-screen svg { display:block; width:100%; overflow:hidden; }
+
+
+.flik-hero {
+  display: grid;
+  justify-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  background: #10231e;
+}
+.flik-photo {
+  position: relative;
+  width: clamp(46rem, 100%, 90rem);
+  aspect-ratio: 2;
+}
+/* Keep the original app capture aligned to the glass in the 1774 × 887 photo. */
+.flik-photo .flik-display {
+  position: absolute;
+  left: 39.25%;
+  top: 3.15%;
+  width: 21.4%;
+  height: 90.3%;
+  border-radius: 15% / 7%;
+}
 .screen-carousel figcaption, .street-demo figcaption {
   max-width:42ch;
   margin:1.25rem auto 0;

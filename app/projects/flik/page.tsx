@@ -1,3 +1,4 @@
+import Image from "next/image";
 import ScreenCarousel from "../../components/ScreenCarousel";
 import ProjectImages from "../../components/ProjectImages";
 import type { Metadata } from "next";
@@ -34,10 +35,13 @@ export default function FlikPage() {
   return (
     <CaseStudy href="/projects/flik"
       artwork={
-        <div className="device-hero">
-          <ProjectImages project="flik" shape="phone" screens={[["meal-selection-screen", "Flik meal suggestions"]]} />
-          <ProjectImages project="flik" shape="phone" screens={[["meal", "Chicken shawarma meal details"]]} />
-          <ProjectImages project="flik" shape="phone" screens={[["recipe", "Step-by-step recipe instructions"]]} />
+        <div className="flik-hero">
+          <div className="flik-photo">
+            <Image src="/projects/flik/handheld.png" alt="" fill preload sizes="(max-width: 800px) 800px, 100vw" />
+            <Image className="flik-display" src="/projects/flik/meal-selection-screen.png"
+              alt="Flik suggesting grilled chicken shawarma on an iPhone held in a kitchen"
+              width={460} height={996} preload />
+          </div>
         </div>
       }
       facts={[
