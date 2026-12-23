@@ -96,6 +96,7 @@ html { scroll-padding-top: 56px; }
 #contact .cta { margin-top:1rem; background:var(--text-on-depth-100); color:var(--depth-100); }
 #contact .cta::after { content:none; }
 #contact .contact-links { margin-top:1.75rem; font-size:.875rem; }
+:root { --ease-out: cubic-bezier(.23, 1, .32, 1); }
 @media (prefers-reduced-motion:no-preference) {
   .hero-title span { animation:surface .75s cubic-bezier(.2,.7,.25,1) .12s backwards; }
   .hero-title span:nth-child(2) { animation-delay:.26s; }
@@ -109,11 +110,11 @@ html { scroll-padding-top: 56px; }
     35% { translate:0 -7px; }
     70% { translate:0 2px; }
   }
-  .cta,.contact-links a { transition:transform .18s ease, translate .18s ease; }
-  .cta:active { transform:scale(.97); }
-  @media (hover:hover) {
-    .contact-links a:hover,.cta:hover { translate:0 -2px; }
+  .cta,.contact-links a { transition:transform 160ms var(--ease-out); }
+  @media (hover:hover) and (pointer:fine) {
+    .contact-links a:hover,.cta:hover { transform:translateY(-2px); }
   }
+  .cta:active:not(:focus-visible) { transform:scale(.97); }
 }
 @media(max-width:40rem) {
   .hero-title { font-size:17vw; }

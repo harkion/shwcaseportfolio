@@ -551,9 +551,12 @@
 .export-guide small,.export-guide code { font-family:var(--mono-font), monospace; }
 .project-content a::before { content:""; position:absolute; inset:0; }
 .project-card:focus-within { outline:2px solid var(--accent); outline-offset:4px; }
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .project-card:not(.project-card--draft) { transition:transform .35s cubic-bezier(.2,.8,.25,1.15),border-color .18s; }
-  .project-card:has(a:hover) { transform:translateY(-5px) rotate(.3deg); border-color:var(--accent); }
+@media (hover:hover) and (pointer:fine) {
+  .project-card:has(a:hover) { border-color:var(--accent); }
+  @media (prefers-reduced-motion:no-preference) {
+    .project-card:not(.project-card--draft) { transition:transform 180ms ease; }
+    .project-card:has(a:hover) { transform:translateY(-3px); }
+  }
 }
 @media (max-width:40rem) {
   .case-navigation { gap:1.75rem; }
@@ -585,3 +588,16 @@
 .device-hero [data-device] { --bezel: clamp(3px, .6vw, 7px); }
 .export-wide .export-frame { aspect-ratio: 1024 / 690; }
 .export-wide img { object-fit: cover; }
+
+@media (prefers-reduced-motion:no-preference) {
+  /* Animate inside the tilted wrappers so the resting angles stay intact. */
+  .device-hero figure, .street-hero .street-screen, .portfolio-device {
+    animation: device-arrival 300ms var(--ease-out) backwards;
+  }
+  .device-hero .export-row:first-child figure { animation-delay:50ms; }
+  .device-hero .export-row:last-child figure { animation-delay:100ms; }
+}
+@keyframes device-arrival {
+  from { opacity:.65; transform:translateY(5%); }
+  to { opacity:1; transform:translateY(0); }
+}
