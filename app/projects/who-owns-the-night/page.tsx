@@ -9,13 +9,13 @@ export const metadata: Metadata = {
 };
 
 function StreetScreen({ scene, alt }: {
-  scene: "bar" | "station" | "story" | "alley";
+  scene: "home" | "bar" | "station" | "story" | "alley";
   alt: string;
 }) {
   const src = `/projects/who-owns-the-night/${scene}.jpg`;
   return (
     <a className="street-screen" data-device="wide" href={src} aria-label={`Open full screenshot: ${alt}`}>
-      <Image src={src} alt={alt} width={1280} height={720} sizes="(max-width: 800px) 80vw, 680px" />
+      <Image src={src} alt={alt} width={scene === "home" ? 1456 : 1280} height={scene === "home" ? 904 : 720} sizes="(max-width: 800px) 80vw, 680px" />
     </a>
   );
 }
@@ -25,7 +25,7 @@ export default function WhoOwnsTheNightPage() {
     <CaseStudy href="/projects/who-owns-the-night"
       artwork={
         <div className="street-hero">
-          <StreetScreen scene="bar" alt="Pink lanterns and turquoise story markers along Bar Street" />
+          <StreetScreen scene="home" alt="Night Light home screen with the Follow the Light button" />
         </div>
       }
       facts={[
@@ -38,6 +38,13 @@ export default function WhoOwnsTheNightPage() {
         <p>Studio Krom asked us “Who Owns the Night?” Our team focused on the positive side of nightlife in Eindhoven: the moments of kindness people remember after a night out.</p>
       </CaseChapter>
       <CaseChapter id="experience" depth={40} label="Inside the experience" title="A street of nightlife stories">
+        <figure className="street-demo">
+          <div className="street-screen" data-device="wide">
+            <video controls playsInline preload="none" poster="/projects/who-owns-the-night/bar.jpg"
+              src="/projects/who-owns-the-night/demo.mp4" aria-label="Night Light street walkthrough" />
+          </div>
+          <figcaption>Silent walkthrough: follow the lights from the station, open a story transcript and reach the story submission form.</figcaption>
+        </figure>
         <div className="street-tour">
           <figure>
             <StreetScreen scene="station" alt="A train and a bus on either side of the station platform" />
@@ -45,7 +52,7 @@ export default function WhoOwnsTheNightPage() {
           </figure>
           <figure>
             <StreetScreen scene="story" alt="Kindness in the Bus with Replay and Read the story buttons" />
-            <figcaption><h3>Listening or reading</h3>At “Kindness in the Bus”, visitors can replay the audio, read the transcript or keep walking.</figcaption>
+            <figcaption><h3>Listening or reading</h3>At every story bubble, visitors can replay the audio, read the transcript or keep walking.</figcaption>
           </figure>
           <figure>
             <StreetScreen scene="alley" alt="Story markers among the coffee shops and streetlights in the alley" />
