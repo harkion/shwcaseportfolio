@@ -49,6 +49,7 @@ export default function CaseStudy({
               src={project.logoSrc}
               alt=""
               fill
+              loading="eager"
               sizes="320px"
             />
           )}
