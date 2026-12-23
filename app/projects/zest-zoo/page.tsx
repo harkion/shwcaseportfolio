@@ -33,7 +33,7 @@ export default function ZestZooPage() {
             caption="The Continue button is grey before an answer is selected and blue afterward. The final question changes the action to “See My Coach.”" />
         </div>
       </CaseChapter>
-      <CaseChapter id="experience" depth={40} label="Inside the experience" title="Project walkthrough">
+      <CaseChapter id="experience" depth={40} label="Inside the experience" title="From the coach quiz to a workout">
         <div className="case-columns">
           <div>
             <h3>From a greeting to a movement break</h3>
@@ -46,7 +46,7 @@ export default function ZestZooPage() {
       <CaseChapter id="decisions" depth={60} label="Design decisions" title="Why the panda is green">
         <p>I used orange for the squirrel and grey for the koala. For the panda, I chose green instead of black because black looked too close to the koala’s grey. I wanted the three coaches to feel distinct even after the welcome screen was gone.</p>
         <ProjectImages project="zest-zoo" shape="phone" screens={[
-          ["squirrel","Orange squirrel workout"],
+          ["squirrel","Orange Staircase Sprint timer with Coach Squirrel","The squirrel’s orange theme carries into the four-minute workout."],
           ["koala","Grey koala stretch"],
           ["panda","Green panda Home screen"],
         ]} />

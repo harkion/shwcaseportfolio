@@ -13,8 +13,9 @@ export default function AdimPage() {
       hero={<ProjectImages project="adim" shape="hero" screens={[
           ["hero","Adim language practice overview"],
         ]} />}
-      media={<ProjectImages project="adim" shape="wide" screens={[
+      media={<ProjectImages project="adim" shape="phone" screens={[
           ["home","Home with the next lesson first"],
+          ["lesson","A language lesson in Adim"],
         ]} />}
       facts={[
         { label: "Project type", value: "Personal project" },
@@ -38,7 +39,7 @@ export default function AdimPage() {
       </CaseChapter>
       <CaseChapter id="development" depth={60} label="Development notes" title="A flower for each practice day">
         <p>In the current SwiftUI build, a small orchid sits under each date in the weekly and monthly calendars. An outline marks a day without practice. Completing a lesson fills the petals with purple.</p>
-        <ProjectImages project="adim" shape="wide" screens={[
+        <ProjectImages project="adim" shape="phone" screens={[
           ["week","Weekly practice with the potted orchid"],
           ["month","Monthly calendar with purple orchids on practice days"],
         ]} />

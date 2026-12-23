@@ -18,7 +18,7 @@ export default function PortfolioPage() {
         { label: "Stack", value: "Next.js · TypeScript · Plain CSS · Motion" },
         { label: "Stage", value: "In progress" },
       ]}
-      introduction={<p>I am learning Next.js by building this site with TypeScript and plain CSS.</p>}>
+      introduction={<p>I’m learning Next.js by building this site with TypeScript and plain CSS.</p>}>
       <CaseChapter id="idea" depth={20} label="The idea" title="Learning by building something of my own">
         <p>I wanted visitors to see a few projects on the homepage without losing access to earlier work. That gave me a concrete Next.js problem: how could I build a second project grid without maintaining a second version of every card?</p>
       </CaseChapter>
@@ -40,7 +40,7 @@ export default function PortfolioPage() {
         <p>I used the same approach for the case studies. The shared component handles project facts and navigation. Each page chooses its chapters, so Flik can show a completed walkthrough while Adim ends with development notes.</p>
       </CaseChapter>
       <CaseChapter id="progress" depth={80} label="In progress" title="Continuing to learn">
-        <p>The hero image is a good example of where the template needed more flexibility. It originally reused the card logo. Now a page can supply its own hero, and the other projects can keep their existing artwork.</p>
+        <p>At first, every project reused its card logo as the hero image. That worked for an app icon, but I wanted to show the full homepage here. Each project can now use a wide image without changing its card.</p>
       </CaseChapter>
     </CaseStudy>
   );

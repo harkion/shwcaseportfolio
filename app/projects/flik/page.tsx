@@ -30,7 +30,7 @@ export default function FlikPage() {
           ["meal-selection-screen","Meal selection"],
         ]} />}>
       <CaseChapter id="idea" depth={20} label="The idea" title="Making the everyday food decision easier.">
-        <p>A survey with 21 responses informed the mood check. I separated preferences that stay fairly consistent from questions that can change between lunch and dinner.</p>
+        <p>A survey with 21 responses informed the mood check. I kept dietary needs and favourite cuisines in onboarding, then asked about mood and energy when it was time to choose a meal.</p>
         <div className="idea-facts">
           <div><h3>The problem</h3><p>Knowing which foods you like doesn’t always tell you what you feel like eating today.</p></div>
           <div><h3>Intended audience</h3><p>People choosing a meal around their budget, dietary needs and energy.</p></div>
@@ -39,16 +39,16 @@ export default function FlikPage() {
       </CaseChapter>
       <CaseChapter id="app" depth={40} label="Inside the app" title="From a mood to a recipe">
         <ProjectImages project="flik" shape="phone" screens={[
-          ["home","Flik Home screen"],
-          ["meal","Meal details"],
-          ["recipe","Selected recipe"],
+          ["meal","Grilled chicken shawarma with nutritional information and quick steps","The meal page explains why Flik suggested this dish."],
+          ["ingredients","Ingredient list with quantities for chicken shawarma","The ingredient list shows how much of each item to prepare."],
+          ["recipe","Numbered cooking instructions for the chosen meal","The recipe breaks cooking down into numbered steps."],
         ]} />
         <div className="case-columns">
           <div>
             <p>This clip shows the working app. I answer the mood question, choose a meal, and open its recipe.</p>
             <p>In the mood-check designs, someone can choose a face for how they feel, then adjust their energy before tapping “Find my meal.”</p>
           </div>
-          <CaseVideo src="/projects/flik/demo.mp4" label="Flik walkthrough: from the mood question to a meal and its recipe" />
+          <CaseVideo src="/projects/flik/demo.mp4" poster="/projects/flik/meal-selection-screen.png" label="Flik walkthrough: from the mood question to a meal and its recipe" />
         </div>
 
       </CaseChapter>

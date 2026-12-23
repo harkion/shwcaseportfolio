@@ -34,11 +34,11 @@ export default function WhoOwnsTheNightPage() {
         <div className="case-columns">
           <div>
             <h3>Map research</h3>
-            <p>I researched map APIs for the project. The technical question was how a map could represent the places behind the stories.</p>
+            <p>I researched which map APIs could show the places behind the nightlife stories.</p>
           </div>
           <div>
             <h3>Interaction planning</h3>
-            <p>I also worked on how visitors might interact with a map. The design question was how someone could go from exploring a place to discovering a story there.</p>
+            <p>I explored how visitors could choose a place on the map and find a story connected to it.</p>
           </div>
         </div>
         <p>My work focused on that research and planning. The 3D street was a team effort.</p>
