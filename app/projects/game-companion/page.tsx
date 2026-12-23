@@ -12,9 +12,8 @@ export default function GameCompanionPage() {
     <CaseStudy href="/projects/game-companion"
       artwork={
         <div className="device-hero">
-          <ProjectImages project="game-companion" shape="phone" screens={[["settings", "Text size in Settings"]]} />
+          <ProjectImages project="game-companion" shape="phone" screens={[["logo screen-gc", "InnerGames, HAN University and Fontys launch screen"]]} />
           <ProjectImages project="game-companion" shape="phone" screens={[["start screen-gc", "Sociality splash screen"]]} />
-          <ProjectImages project="game-companion" shape="phone" screens={[["preview", "Larger text in the live preview"]]} />
         </div>
       }
       facts={[
@@ -23,7 +22,17 @@ export default function GameCompanionPage() {
         { label: "Technology", value: "Flutter" },
       ]}>
       <CaseChapter id="flows" depth={20} label="The idea" title="Creating or joining a game">
-        <p>I started on paper, sketching the steps missing from the game setup. I then explored two paths in Figma: creating a game and joining one that someone else had already started. In my Figma designs, a host can share a QR code or a PIN. A player can scan the code or enter the PIN to join. I also worked on avatar selection and Settings.</p>
+        <p>I sketched the missing setup steps on paper, then split the flow in Figma by who had the invitation and who needed one.</p>
+        <div className="case-columns">
+          <div>
+            <h3>Hosting a game</h3>
+            <p>In my design for the skatepark scenario, the host can see who has joined before pressing Start. The lobby shows six places and a participant count, so the host can tell at a glance who’s still missing.</p>
+          </div>
+          <div>
+            <h3>Joining the group</h3>
+            <p>Players in the room can scan a QR code from the host’s screen. If scanning isn’t convenient, the host can switch to a four-digit PIN and copy it to share. Both routes lead to the same group.</p>
+          </div>
+        </div>
       </CaseChapter>
       <CaseChapter id="settings" depth={40} label="Inside the app" title="Making text size easier to judge">
         <div className="case-columns">
@@ -33,7 +42,7 @@ export default function GameCompanionPage() {
           </div>
           <div>
             <h3>A live preview</h3>
-            <p>I added a sample of text beside the control. As players adjusted the size, the sample changed with it. They could compare sizes without leaving Settings.</p>
+            <p>I put a sample directly below the slider. Dragging changes the sample, and releasing applies the size across the app. A reset brings the text back to 100%, giving players a starting point for comparison.</p>
           </div>
         </div>
         <ProjectImages project="game-companion" shape="phone" carousel="Text size comparison" screens={[
