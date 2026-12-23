@@ -1,58 +1,56 @@
 import ProjectImages from "../../components/ProjectImages";
 import type { Metadata } from "next";
-import CaseStudy, { CaseChapter, CaseImage, CaseVideo } from "../../components/CaseStudy";
+import CaseStudy, { CaseChapter, CaseVideo } from "../../components/CaseStudy";
 
 export const metadata: Metadata = {
   title: "ZEST ZOO | Fahri Can Genc",
-  description: "A personal fitness app design exploring a five-question coach quiz and three animal-themed interfaces.",
+  description: "A personal SwiftUI fitness app exploring a five-question coach quiz and three animal-themed interfaces.",
 };
 
 export default function ZestZooPage() {
   return (
     <CaseStudy href="/projects/zest-zoo"
-      hero={<ProjectImages project="zest-zoo" shape="hero" screens={[
-          ["hero","Squirrel, koala and panda coach designs"],
-        ]} />}
+
       facts={[
-        { label: "Project type", value: "Personal project · App design" },
+        { label: "Project type", value: "Personal project · iOS app" },
         { label: "Scope", value: "Coach quiz & themed interfaces" },
-        { label: "Tools", value: "Paper sketches & Figma" },
+        { label: "Tools", value: "Paper sketches, Figma & SwiftUI" },
       ]}
       introduction={<p>I designed a fitness app around a question: what if the coach you met during onboarding stayed with you when it was time to get up and move?</p>}
-      media={<CaseImage src="/projects/zest-zoo/coach-themes.png" width={1066} height={2036}
-        alt="Grey koala, green panda, and orange squirrel interface designs."
-        caption="Three coaches, each with a distinct colour palette that follows the user through the interface." />}>
-      <CaseChapter id="idea" depth={20} label="The idea" title="From paper to a five-question quiz">
-        <div className="case-columns">
-          <div>
-            <p>I started with paper sketches of the path from the first question to meeting a coach. In Figma, I turned that path into a five-question quiz about sitting time, movement breaks, energy, exercise habits and motivation.</p>
-            <p>The result pairs the person taking the quiz with a squirrel, koala or panda. The final button changes from “Continue” to “See My Coach” to signal what comes next.</p>
-          </div>
-          <CaseImage src="/projects/zest-zoo/coach-quiz.png" width={2110} height={1578}
-            alt="Five quiz screens with blue selected answers above the same questions in their unanswered states."
-            caption="The Continue button is grey before an answer is selected and blue afterward. The final question changes the action to “See My Coach.”" />
+      media={<ProjectImages project="zest-zoo" shape="phone" screens={[
+        ["quiz", "Quiz asking how much time is available for movement each day"],
+        ["coach", "Zipi the squirrel introduces short, active workouts"],
+      ]} />}>
+      <CaseChapter id="idea" depth={20} label="The idea" title="From a paper sketch to a personal coach">
+        <div>
+          <p>I sketched the path from the opening question to meeting a coach. In Figma, I explored how sitting time, energy and exercise habits could shape that choice.</p>
+          <p>The app asks how much time someone can realistically spare. In this example, the result is Zipi, a squirrel who suggests short bursts of activity.</p>
+          <a href="/projects/zest-zoo/coach-quiz.png">View the original quiz designs ↗</a>
         </div>
       </CaseChapter>
-      <CaseChapter id="experience" depth={40} label="Inside the experience" title="From the coach quiz to a workout">
-        <div className="case-columns">
-          <div>
-            <h3>From a greeting to a movement break</h3>
-            <p>The koala guides a seated spinal twist. The squirrel offers a quick energy burst. Each coach’s colour carries through Home, the exercise timer and the reward screen.</p>
-            <p>I also explored how someone could look back at their progress and achievements, then manage their profile and settings in the same visual style.</p>
-          </div>
-          <CaseVideo src="/projects/zest-zoo/demo.mp4" poster="/projects/zest-zoo/coach-quiz.png" label="ZEST ZOO walkthrough" />
+      <CaseChapter id="experience" depth={40} label="Inside the app" title="A four-minute movement break">
+        <div className="workout-flow">
+          <ProjectImages project="zest-zoo" shape="phone" screens={[
+            ["dashboard", "Home with Coach Squirrel and a Start Movement button", "Start a session from Home and see weekly progress."],
+            ["squirrel", "Staircase Sprint timer showing 3:59 remaining", "Pause the countdown or skip the exercise."],
+          ]} />
+          <figure>
+            <CaseVideo src="/projects/zest-zoo/demo.mp4" poster="/projects/zest-zoo/coach.png" label="ZEST ZOO walkthrough" />
+            <figcaption>Play the walkthrough from the last question to the workout.</figcaption>
+          </figure>
         </div>
       </CaseChapter>
       <CaseChapter id="decisions" depth={60} label="Design decisions" title="Why the panda is green">
-        <p>I used orange for the squirrel and grey for the koala. For the panda, I chose green instead of black because black looked too close to the koala’s grey. I wanted the three coaches to feel distinct even after the welcome screen was gone.</p>
-        <ProjectImages project="zest-zoo" shape="phone" screens={[
-          ["squirrel","Orange Staircase Sprint timer with Coach Squirrel","The squirrel’s orange theme carries into the four-minute workout."],
-          ["koala","Grey koala stretch"],
-          ["panda","Green panda Home screen"],
-        ]} />
+        <div className="case-columns">
+          <p>I used orange for the squirrel and grey for the koala. Black looked too close to the koala’s grey, so I chose green for the panda. Each colour carries through Home, the timer and the reward screen.</p>
+          <div>
+            <p>The koala guides a seated spinal twist. The squirrel offers a quick energy burst. I wanted people to recognise their coach even after the welcome screen was gone.</p>
+            <a href="/projects/zest-zoo/coach-themes.png">Compare all three coach designs ↗</a>
+          </div>
+        </div>
       </CaseChapter>
       <CaseChapter id="practice" depth={80} label="Related practice" title="Exploring SwiftUI with Zone In">
-        <p>ZEST ZOO is a Figma design. Alongside it, I used a separate experiment called Zone In to practise SwiftUI. The walkthrough here shows the ZEST ZOO prototype.</p>
+        <p>I practised SwiftUI in a separate experiment called Zone In. In ZEST ZOO, I used SwiftUI to connect the quiz to the coach’s Home screen. The walkthrough shows the squirrel’s timed workout running in the iPhone simulator.</p>
       </CaseChapter>
     </CaseStudy>
   );
