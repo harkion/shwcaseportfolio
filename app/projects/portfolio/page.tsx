@@ -10,9 +10,6 @@ export const metadata: Metadata = {
 export default function PortfolioPage() {
   return (
     <CaseStudy href="/projects/portfolio"
-      hero={<ProjectImages project="portfolio" shape="hero" screens={[
-          ["hero","Portfolio homepage at desktop width"],
-        ]} />}
       facts={[
         { label: "Project type", value: "Personal project" },
         { label: "Stack", value: "Next.js · TypeScript · Plain CSS · Motion" },
@@ -41,6 +38,10 @@ export default function PortfolioPage() {
       </CaseChapter>
       <CaseChapter id="progress" depth={80} label="In progress" title="Continuing to learn">
         <p>At first, every project reused its card logo as the hero image. That worked for an app icon, but I wanted to show the full homepage here. Each project can now use a wide image without changing its card.</p>
+        <h3>Choosing how to show the work</h3>
+        <p>My teachers suggested showing each interface on the device it was designed for. I compared flat screenshots, exported mockups and frames built with CSS.</p>
+        <p>Flat images leave the most room for detail, so I kept the multi-screen Figma boards flat. An exported mockup gives a still image a realistic setting, but I’d have to recreate it for each new screenshot and video.</p>
+        <p>I chose reusable CSS frames for individual screens. The same phone frame holds a screenshot or a playable demo, and I can swap in a new recording without rebuilding the frame. The trade-off is less space for the interface, so I kept the bezels thin and the screens facing forward.</p>
       </CaseChapter>
     </CaseStudy>
   );

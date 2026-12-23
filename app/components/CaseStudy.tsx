@@ -15,6 +15,7 @@ export default function CaseStudy({
   introduction,
   media,
   hero,
+  artwork,
   children,
   endDepth = 100,
 }: {
@@ -25,6 +26,7 @@ export default function CaseStudy({
   children: ReactNode;
   endDepth?: 80 | 100;
   hero?: ReactNode;
+  artwork?: ReactNode;
 }) {
   const allProjects = [...projects, ...previousProjects];
   const index = allProjects.findIndex((project) => project.href === href);
@@ -39,22 +41,22 @@ export default function CaseStudy({
 
   return (
     <main className="case-study">
-      {hero && (process.env.NODE_ENV === "development" || existsSync(`public${href}/hero.png`)) ? hero : (
+      {artwork ?? (hero && (process.env.NODE_ENV === "development" || existsSync(`public${href}/hero.png`)) ? hero : (
         <div className={`case-hero${project.previewAlt ? " case-hero--screen" : ""}`}>
-          {project.logoSrc && (
+          {project.previewAlt && project.logoSrc ? (
+            <div data-device="wide" className="portfolio-device">
+              <Image src={project.logoSrc} alt={project.previewAlt} fill sizes="70vw" />
+            </div>
+          ) : project.logoSrc && (
             <Image
               src={project.logoSrc}
-              alt={project.previewAlt ?? ""}
+              alt=""
               fill
-              sizes={
-                project.previewAlt
-                  ? "(max-width: 1200px) 100vw, 1200px"
-                  : "320px"
-              }
+              sizes="320px"
             />
           )}
         </div>
-      )}
+      ))}
 
       <section className="case-band case-intro" aria-labelledby="project-title">
         <div className="case-container">
@@ -82,6 +84,9 @@ export default function CaseStudy({
                   </div>
                 ))}
               </dl>
+              {project.repository && (
+                <a className="case-repo" href={project.repository}>View code on GitHub ↗</a>
+              )}
             </header>
             <div className="case-intro-media">
               {media ??
@@ -213,18 +218,20 @@ export function CaseVideo({
   poster?: string;
 }) {
   return (
-    <video
-      className="project-video"
-      controls
-      loop
-      muted
-      playsInline
-      preload="none"
-      src={src}
-      poster={poster}
-      aria-label={label}
-    >
-      <a href={src}>Open {label}</a>
-    </video>
+    <div className="video-device" data-device="phone">
+      <video
+        className="project-video"
+        controls
+        loop
+        muted
+        playsInline
+        preload="none"
+        src={src}
+        poster={poster}
+        aria-label={label}
+      >
+        <a href={src}>Open {label}</a>
+      </video>
+    </div>
   );
 }

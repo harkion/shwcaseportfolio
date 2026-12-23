@@ -3,6 +3,7 @@ export type ProjectSummary = {
   status: string;
   description: string;
   href: string;
+  repository?: string;
   logoSrc?: string;
   previewAlt?: string;
 };
@@ -18,6 +19,7 @@ export const projects: ProjectSummary[] = [
   },
   {
     title: "Night Light",
+    repository: "https://github.com/harkion/studio-krom-3",
     status: "Completed · Studio Krom",
     description: "Our team explored “Who Owns the Night?” through a 3D street filled with stories from Eindhoven’s nightlife.",
     href: "/projects/who-owns-the-night",
@@ -45,14 +47,16 @@ export const projects: ProjectSummary[] = [
 export const previousProjects: ProjectSummary[] = [
   {
     title: "ZEST ZOO",
+    repository: "https://github.com/harkion/Zest-Zoo",
     status: "Personal project",
     description:
-      "I designed a fitness app where a short quiz pairs you with an animal coach. The squirrel, koala, and panda each have their own colour palette.",
+      "I designed and built a SwiftUI fitness app where a short quiz pairs you with an animal coach. The squirrel, koala, and panda each have their own colour palette.",
     href: "/projects/zest-zoo",
     logoSrc: "/projects/zest-zoo/AppIcon - Light.png",
   },
   {
     title: "Game companion app",
+    repository: "https://github.com/TiesVreeswijk/InnerGames2",
     status: "Group project",
     description:
       "I redesigned game setup and avatar selection, then built a live text-size preview so players could check readability without leaving Settings.",

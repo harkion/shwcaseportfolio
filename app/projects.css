@@ -125,18 +125,32 @@
   line-height: 1.6;
 }
 
-.project-video {
-  display: block;
-  width: 100%;
-  max-width: 45rem;
-  max-height: 75svh;
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
-  margin-block: 1rem 2rem;
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  background: var(--background);
+/* A CSS bezel leaves the screen content and native playback controls intact. */
+[data-device] {
+  --bezel: 6px;
+  position: relative;
+  background: #101216;
+  border: var(--bezel) solid #101216;
+  box-shadow: 0 0 0 1px #636971, 0 0 0 2px #282d34, 0 12px 26px #0002;
 }
+[data-device="phone"] { border-radius: 14% / 6.5%; }
+[data-device="tablet"] { --bezel: 12px; border-radius: 7% / 5%; }
+[data-device="wide"] { --bezel: 8px; border-radius: 12px 12px 4px 4px; }
+[data-device="wide"]::after {
+  content: "";
+  position: absolute;
+  inset: 100% -7% auto;
+  margin-top: var(--bezel);
+  height: clamp(6px, .75vw, 12px);
+  border-radius: 1px 1px 12px 12px;
+  background: linear-gradient(90deg,#636971,#bbc2ca 4%,#9098a3 45%,#555d66 46% 54%,#9098a3 55%,#bbc2ca 96%,#636971);
+}
+.export-tablet .export-frame { aspect-ratio: 1668 / 2420; max-width: 24rem; margin-inline:auto; }
+.export-tablet img { border-radius: 4% / 3%; }
+.export-wide [data-device] { width:88%; margin:0 auto 1.75rem; }
+.video-device { width:min(100%, 19rem, 34svh); margin:0 auto 2rem; }
+.project-video { display:block; width:100%; aspect-ratio:460/996; border-radius:12% / 5.5%; object-fit:contain; }
+.case-repo { display:inline-block; margin-top:1rem; font-size:.875rem; }
 
 .case-figure {
   max-width: 45rem;
@@ -239,10 +253,53 @@
   margin: auto;
 }
 
-.case-hero--screen img {
-  max-width: 75rem;
-  max-height: 100%;
-  padding: 1.5rem;
+.case-hero--screen { display:grid; place-items:center; }
+.portfolio-device { width:min(82%,40vw,48rem); aspect-ratio:2932/1800; }
+@media (max-width:48rem) {
+  .portfolio-device { width:min(82%,23rem); }
+}
+.case-hero .portfolio-device img { max-width:none; max-height:none; }
+
+.street-hero {
+  padding: clamp(2rem,4vw,4rem) 5%;
+  background: var(--surface);
+}
+.street-screen {
+  display: block;
+  width: min(88%,42rem);
+  margin: 0 auto 1rem;
+}
+.street-screen img { display:block; width:100%; height:auto; }
+.street-tour { display:grid; gap:clamp(3rem,6vw,6rem); }
+.street-tour figure {
+  margin: 0;
+  display: grid;
+  align-items: center;
+  gap: 1.5rem;
+}
+.street-tour figcaption { color:var(--text-secondary); line-height:1.6; }
+.street-tour h3 { margin-bottom:.5rem; color:var(--text-primary); }
+@media (min-width:50rem) {
+  .street-tour figure { grid-template-columns:1.65fr 1fr; gap:3rem; }
+}
+
+.workout-flow {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(1rem,3vw,2rem);
+}
+.workout-flow .export-phone { display:contents; }
+.workout-flow figure { margin:0; min-width:0; }
+.workout-flow .video-device { width:min(100%,13.75rem); margin:0 auto; }
+.workout-flow figcaption {
+  color:var(--text-secondary);
+  font-size:.875rem;
+  margin:1rem auto 0;
+  max-width: 16rem;
+}
+@media (max-width:40rem) {
+  .workout-flow { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:2rem; }
+  .workout-flow > figure { grid-column:1/-1; }
 }
 
 .case-study > .case-band {
@@ -430,7 +487,7 @@
 
 .case-study h3 { margin-top: 0; line-height: 1.4; }
 .case-study .case-columns p:first-child { margin-top: 0; }
-.case-study .project-video { margin-top: 0; }
+
 .case-depth-20 { background: var(--depth-20); }
 .case-depth-40 { background: var(--depth-0); }
 .case-depth-60 { background: var(--depth-20); }
@@ -500,7 +557,7 @@
 }
 @media (max-width:40rem) {
   .case-navigation { gap:1.75rem; }
-  .export-phone:not(.case-intro-media *) { grid-template-columns:1fr; }
+  .export-phone:not(.case-intro-media *) { grid-template-columns:1fr; gap:2.5rem; }
 }
 
 @media (min-width: 50rem) {

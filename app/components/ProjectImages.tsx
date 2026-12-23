@@ -4,7 +4,7 @@ import Image from "next/image";
 
 type Props = {
   project: string;
-  shape?: "hero" | "phone" | "wide";
+  shape?: "hero" | "phone" | "tablet" | "wide";
   screens: [string, string, string?][];
 };
 
@@ -16,10 +16,10 @@ export default function ProjectImages({ project, shape = "wide", screens }: Prop
     if (!ready && process.env.NODE_ENV !== "development") return null;
     return (
       <figure key={file}>
-        <div className="export-frame">
+        <div className="export-frame" data-device={ready && shape !== "hero" ? shape : undefined}>
           {ready ? (
             <Image src={`/${file}`} alt={description} fill
-              sizes={shape === "phone" ? "220px" : "100vw"} />
+              sizes={shape === "phone" ? "240px" : shape === "tablet" ? "420px" : "100vw"} />
           ) : (
             <div className="export-guide">
               <small>{shape} · PNG</small>
