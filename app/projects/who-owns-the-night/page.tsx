@@ -1,4 +1,5 @@
-import ProjectImages from "../../components/ProjectImages";
+import Image from "next/image";
+
 import type { Metadata } from "next";
 import CaseStudy, { CaseChapter } from "../../components/CaseStudy";
 
@@ -7,30 +8,52 @@ export const metadata: Metadata = {
   description: "A team project with Studio Krom exploring nightlife stories through a 3D street.",
 };
 
+function StreetScreen({ scene, alt }: {
+  scene: "bar" | "station" | "story" | "alley";
+  alt: string;
+}) {
+  const src = `/projects/who-owns-the-night/${scene}.jpg`;
+  return (
+    <a className="street-screen" data-device="wide" href={src} aria-label={`Open full screenshot: ${alt}`}>
+      <Image src={src} alt={alt} width={1280} height={720} sizes="(max-width: 800px) 80vw, 680px" />
+    </a>
+  );
+}
+
 export default function WhoOwnsTheNightPage() {
   return (
     <CaseStudy href="/projects/who-owns-the-night"
-      hero={<ProjectImages project="who-owns-the-night" shape="hero" screens={[
-          ["hero","Night Light’s fictional street in Eindhoven"],
-        ]} />}
+      artwork={
+        <div className="street-hero">
+          <StreetScreen scene="bar" alt="Pink lanterns and turquoise story markers along Bar Street" />
+        </div>
+      }
       facts={[
         { label: "Project type", value: "Team project" },
         { label: "Studio", value: "Studio Krom" },
-        { label: "My contribution", value: "Map API research & interaction planning" },
+        { label: "My contribution", value: "Map research, Street View controls & spatial audio" },
       ]}
       introduction={<p>Night Light is a team project with Studio Krom. Visitors explore a 3D street to discover stories about nightlife.</p>}>
       <CaseChapter id="question" depth={20} label="The idea" title="Who owns the night?">
         <p>Studio Krom asked us “Who Owns the Night?” Our team focused on the positive side of nightlife in Eindhoven: the moments of kindness people remember after a night out.</p>
       </CaseChapter>
       <CaseChapter id="experience" depth={40} label="Inside the experience" title="A street of nightlife stories">
-        <p>The street loops through a station, a bar street and an alley. At a story bubble, visitors can stop to listen or keep walking. In the alley, footsteps, voices and a passing train layer over the sound of night traffic.</p>
-        <ProjectImages project="who-owns-the-night" shape="wide" screens={[
-          ["station","Station entrance in Street View"],
-          ["story","Story bubble with listening and walking options"],
-          ["alley","Night-time view of the alley"],
-        ]} />
+        <div className="street-tour">
+          <figure>
+            <StreetScreen scene="station" alt="A train and a bus on either side of the station platform" />
+            <figcaption><h3>Arriving at the station</h3>Walk between the train and the bus. The turquoise lights mark places where someone has left a story.</figcaption>
+          </figure>
+          <figure>
+            <StreetScreen scene="story" alt="Kindness in the Bus with Replay and Read the story buttons" />
+            <figcaption><h3>Listening or reading</h3>At “Kindness in the Bus”, visitors can replay the audio, read the transcript or keep walking.</figcaption>
+          </figure>
+          <figure>
+            <StreetScreen scene="alley" alt="Story markers among the coffee shops and streetlights in the alley" />
+            <figcaption><h3>Turning into the alley</h3>Beyond the neon of Bar Street, footsteps, voices and a passing train layer over the sound of night traffic.</figcaption>
+          </figure>
+        </div>
       </CaseChapter>
-      <CaseChapter id="contribution" depth={60} label="Research & planning" title="My part in the project">
+      <CaseChapter id="contribution" depth={60} label="Research & development" title="My part in the project">
         <div className="case-columns">
           <div>
             <h3>Map research</h3>
@@ -41,10 +64,19 @@ export default function WhoOwnsTheNightPage() {
             <p>I explored how visitors could choose a place on the map and find a story connected to it.</p>
           </div>
         </div>
-        <p>My work focused on that research and planning. The 3D street was a team effort.</p>
+        <div className="case-columns decision-row">
+          <div>
+            <h3>Listening on your own terms</h3>
+            <p>I made Street View fill the window and added Replay. A story plays automatically once, so walking past it again doesn’t restart it. I also integrated a teammate’s transcript work with the updated street, keeping “Read the story” available on desktop and mobile.</p>
+          </div>
+          <div>
+            <h3>Sound in the alley</h3>
+            <p>I placed sounds along the alley so the mix changes as visitors walk. Footsteps, voices and a train give different parts of the route their own sound.</p>
+          </div>
+        </div>
       </CaseChapter>
       <CaseChapter id="outcome" depth={80} label="Outcome" title="Listen to a story or share your own">
-        <p>We completed Night Light as a web experience. Visitors can explore the street on desktop or mobile and contribute a story from their own night out.</p>
+        <p>Our team completed the web experience for desktop and mobile. I added a way to share a story at the end of the walk, so visitors can contribute without searching for a separate form.</p>
         <a href="https://studio-krom-3.vercel.app/">Explore Night Light ↗</a>
       </CaseChapter>
     </CaseStudy>
