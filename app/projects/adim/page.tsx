@@ -14,8 +14,8 @@ export default function AdimPage() {
           ["hero","Adim language practice overview"],
         ]} />}
       media={<ProjectImages project="adim" shape="phone" screens={[
-          ["home","Home with the next lesson first"],
-          ["lesson","A language lesson in Adim"],
+          ["lesson","Filiz responds to a Dutch phrase matched to its Turkish meaning","Filiz gives feedback in Turkish after an answer."],
+          ["badge","First-step badge and a Dutch phrase on the completion screen","The first badge appears alongside a phrase from the lesson."],
         ]} />}
       facts={[
         { label: "Project type", value: "Personal project" },
@@ -33,15 +33,17 @@ export default function AdimPage() {
           </div>
           <div>
             <h3>Putting the next lesson first</h3>
-            <p>My plan is to move the next lesson to the top of Home. That gives her a starting point even if she doesn’t remember the title of the last lesson.</p>
+            <p>I put a shortcut to the next lesson above the lesson list. My mother can tap “Devam et” (Continue) without remembering which lesson she finished last.</p>
           </div>
         </div>
+        <h3>Feedback in Turkish</h3>
+        <p>I gave Filiz, the lesson guide, a Turkish voice and small gestures. I kept her painted expression and dropped the lip animation. In the Dutch lessons, a correct answer, a completed lesson and a new badge now have distinct reactions. I’m still checking how noticeable the sounds and animations are on iPad.</p>
       </CaseChapter>
       <CaseChapter id="development" depth={60} label="Development notes" title="A flower for each practice day">
         <p>In the current SwiftUI build, a small orchid sits under each date in the weekly and monthly calendars. An outline marks a day without practice. Completing a lesson fills the petals with purple.</p>
-        <ProjectImages project="adim" shape="phone" screens={[
-          ["week","Weekly practice with the potted orchid"],
-          ["month","Monthly calendar with purple orchids on practice days"],
+        <ProjectImages project="adim" shape="tablet" screens={[
+          ["completion","Turkish lesson summary with Filiz, a badge and the phrase Ik ben moe","iPad preview: a learner can revisit a phrase before continuing."],
+          ["garden","Nine labelled flowers in the Turkish flower collection","iPad preview: the collection shows the flowers a learner can discover."],
         ]} />
       </CaseChapter>
     </CaseStudy>
