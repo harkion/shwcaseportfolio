@@ -1,17 +1,34 @@
+import ScreenCarousel from "../../components/ScreenCarousel";
 import ProjectImages from "../../components/ProjectImages";
 import type { Metadata } from "next";
-import CaseStudy, { CaseChapter, CaseImage, CaseVideo } from "../../components/CaseStudy";
+import CaseStudy, { CaseChapter, CaseVideo } from "../../components/CaseStudy";
 
 export const metadata: Metadata = {
   title: "Flik | Fahri Can Genc",
   description: "How I designed and built Flik, a mobile app that helps people decide what to eat.",
 };
 
-const moodMedia = (
-  <CaseImage src="/projects/flik/mood-check.png" width={1138} height={1774}
-    alt="Three Flik designs showing selected mood faces and energy slider positions."
-    caption="Figma explorations: mood and energy are separate inputs before choosing a meal." />
-);
+// Window each original design board to a single screen, in source pixels.
+function DesignScreens({ board, slides }: {
+  board: "onboarding" | "mood-check";
+  slides: [number, number, number, string][];
+}) {
+  const onboarding = board === "onboarding";
+  return (
+    <ScreenCarousel label={onboarding ? "Onboarding designs" : "Mood check designs"}>
+      {slides.map(([x, y, height, caption]) => (
+        <figure key={caption}>
+          <div className="design-screen" data-device="phone">
+            <svg viewBox={`${x} ${y} 293 ${height}`} role="img" aria-label={caption}>
+              <image href={`/projects/flik/${board}.png`} width={onboarding ? 3534 : 1138} height={onboarding ? 1802 : 1774} />
+            </svg>
+          </div>
+          <figcaption>{caption}</figcaption>
+        </figure>
+      ))}
+    </ScreenCarousel>
+  );
+}
 
 export default function FlikPage() {
   return (
@@ -42,7 +59,7 @@ export default function FlikPage() {
         </div>
       </CaseChapter>
       <CaseChapter id="app" depth={40} label="Inside the app" title="From a mood to a recipe">
-        <ProjectImages project="flik" shape="phone" screens={[
+        <ProjectImages project="flik" shape="phone" carousel="Meal and recipe" screens={[
           ["meal","Grilled chicken shawarma with nutritional information and quick steps","The meal page explains why Flik suggested this dish."],
           ["ingredients","Ingredient list with quantities for chicken shawarma","The ingredient list shows how much of each item to prepare."],
           ["recipe","Numbered cooking instructions for the chosen meal","The recipe breaks cooking down into numbered steps."],
@@ -52,7 +69,7 @@ export default function FlikPage() {
             <p>This clip shows the working app. I answer the mood question, choose a meal, and open its recipe.</p>
             <p>In the mood-check designs, someone can choose a face for how they feel, then adjust their energy before tapping “Find my meal.”</p>
           </div>
-          <CaseVideo src="/projects/flik/demo.mp4" poster="/projects/flik/meal-selection-screen.png" label="Flik walkthrough: from the mood question to a meal and its recipe" />
+          <CaseVideo autoPlay src="/projects/flik/demo.mp4" poster="/projects/flik/meal-selection-screen.png" label="Flik walkthrough: from the mood question to a meal and its recipe" />
         </div>
 
       </CaseChapter>
@@ -64,16 +81,24 @@ export default function FlikPage() {
             <p>Buttons put all three prices in view. A slider needs three clear stops; otherwise it looks like someone can choose a value between € and €€. With a swipe, the screen needs a cue that there are other prices to choose from.</p>
             <p>The Figma board shows the button design. With the middle option selected, both the cheaper and more expensive alternatives remain visible. The slider and swipe were design explorations.</p>
           </div>
-          <CaseImage src="/projects/flik/onboarding.png" width={3534} height={1802}
-            alt="Flik onboarding designs for dietary needs, cuisine preferences, budget, and cooking habits; the budget screen shows three price buttons."
-            caption="This Figma board shows the button version of the budget question. The middle price range is selected." />
+          <DesignScreens board="onboarding" slides={[
+            [2145,119,636,"Budget: the middle price range is selected."],
+            [1305,119,636,"Dietary preferences appear before cuisine choices."],
+            [1725,119,714,"Cuisine choices use a grid of illustrated tiles."],
+            [2565,1027,636,"Cooking habits complete the preference questions."],
+          ]} />
         </div>
         <div className="case-columns decision-row">
           <div>
             <h3>Development decisions</h3>
             <p>Onboarding asks about dietary restrictions, cuisine preferences, budget and cooking habits. I kept the mood check separate so it can run again each time someone opens Flik.</p>
+            <a href="/projects/flik/flow.png">View the original Flik app flow ↗</a>
           </div>
-          {moodMedia}
+          <DesignScreens board="mood-check" slides={[
+            [193,108,636,"Neutral mood and medium energy."],
+            [193,1003,636,"Low mood and low energy."],
+            [793,643,636,"High mood and high energy."],
+          ]} />
         </div>
       </CaseChapter>
       <CaseChapter id="outcome" depth={80} label="Outcome & reflection" title="Designed and developed independently.">
