@@ -1,4 +1,5 @@
 import ContactLinks, { emailHref } from "./components/ContactLinks";
+import CaseReveal from "./components/CaseReveal";
 import ProjectCard from "./components/ProjectCard";
 import Link from "next/link";
 import { projects } from "./data/projects";
@@ -12,7 +13,7 @@ export default function Home() {
             <span>Fahri</span> <span>Can</span> <span>Genc</span>
           </h1>
           <strong>Web &amp; mobile developer</strong>
-          <p>I build web and mobile experiences, from Flik, an app that helps people choose a meal, to Night Light, a 3D street of nightlife stories created with Studio Krom.</p>
+          <p>I built Flik to help people decide what to eat. With Studio Krom, my team created Night Light, a 3D street where visitors can listen to stories about nightlife in Eindhoven.</p>
           <div className="actions"><Link className="cta" href="#work">View work</Link>
             <Link href="#about">About me</Link></div>
           <a className="scroll" href="#work">Scroll</a>
@@ -57,12 +58,14 @@ export default function Home() {
 
         <section id="about" aria-labelledby="about-title">
           <h2 className="section-label" id="about-title"><span>−50 M</span> About</h2>
-          <p>I’m Fahri Can Genc, a web and mobile developer interested in building thoughtful, useful digital experiences.</p>
+          <CaseReveal>
+            <p>I’m Fahri Can Genc. I design and build websites and mobile apps, from the first sketch to the interactions you can try.</p>
+          </CaseReveal>
           <Link className="cta" href="#contact">Get in touch</Link>
         </section>
         <section id="contact" aria-labelledby="contact-title">
           <p className="section-label"><span>−100 M</span> Contact</p>
-          <h2 id="contact-title">Have something worth building?</h2>
+          <CaseReveal><h2 id="contact-title">Have something worth building?</h2></CaseReveal>
           <p>I’m open to web and mobile projects, collaborations, and conversations about new ideas.</p>
           <a className="cta" href={emailHref}>Send an email</a>
           <ContactLinks />

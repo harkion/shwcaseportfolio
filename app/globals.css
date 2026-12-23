@@ -43,7 +43,7 @@ html { scroll-padding-top: 56px; }
 .section-label span { color:var(--text-secondary); margin-right:.75rem; }
 .section-label::before { content:""; width:20px; height:1px; background:currentColor; }
 .hero {
-  min-height:calc(100svh - 56px); padding-block:clamp(3rem,5vw,4rem) 2rem;
+  min-height:calc(100svh - 56px); padding-block:clamp(2.5rem,5vw,3.5rem) 2rem;
   background:url(/tidal/Vector.svg) 64.35% 20.14% / 2.66% 4.18% no-repeat,
     url(/tidal/Vector1.svg) 74.66% 15.23% / 3.08% 4.34% no-repeat,
     url(/tidal/Vector2.svg) 83.45% 24.79% / 2.8% 4.39% no-repeat,
@@ -57,14 +57,24 @@ html { scroll-padding-top: 56px; }
     url(/tidal/Vector12.svg) 73.84% 38.73% / 1.81% 12.44% no-repeat,
     url(/tidal/Vector13.svg) 79.75% 40.54% / 1.95% 14.38% no-repeat, radial-gradient(ellipse at 90% 0%, #45bdd810, transparent 38%);
 }
-.hero-title { font-size:clamp(4rem,14vw,10.5rem); font-weight:800; letter-spacing:-.04em; line-height:.9; text-transform:uppercase; margin:0 0 .45em; }
+.hero-title { font-size:clamp(4rem,12.5vw,10.5rem); font-weight:800; letter-spacing:-.04em; line-height:.9; text-transform:uppercase; margin:0 0 .32em; }
 .hero-title span { display:block; position:relative; }
 .hero-title span:nth-child(2) { margin-left:.35em; }
 .hero-title span:last-child { margin-left:.7em; }
-.hero-title span:first-child::after { content:""; position:absolute; top:100%; left:calc(-1 * var(--edge)); width:100vw; height:8px; background:url(/tidal/Vector5.svg) center/100% 1px no-repeat, repeating-linear-gradient(90deg, transparent 0 calc(8.333% - 1px), var(--border) calc(8.333% - 1px) 8.333%); }
-.hero-title span:first-child::before { content:"FAHRI"; color:var(--accent); position:absolute; top:105%; transform:scaleY(-1); opacity:.2; filter:blur(6px); mask-image:linear-gradient(transparent 78%,black); }
+.hero-title span:first-child::after { content:""; position:absolute; top:100%; left:calc((100% - 100vw) / 2); width:100vw; height:8px; background:url(/tidal/Vector5.svg) center/100% 1px no-repeat, url(/tidal/Vector6.svg) 8.333% center/1px 8px no-repeat,
+    url(/tidal/Vector6.svg) 16.667% center/1px 8px no-repeat,
+    url(/tidal/Vector6.svg) 25.000% center/1px 8px no-repeat,
+    url(/tidal/Vector6.svg) 33.333% center/1px 8px no-repeat,
+    url(/tidal/Vector6.svg) 41.667% center/1px 8px no-repeat,
+    url(/tidal/Vector6.svg) 50.000% center/1px 8px no-repeat,
+    url(/tidal/Vector6.svg) 58.333% center/1px 8px no-repeat,
+    url(/tidal/Vector6.svg) 66.667% center/1px 8px no-repeat,
+    url(/tidal/Vector6.svg) 75.000% center/1px 8px no-repeat,
+    url(/tidal/Vector6.svg) 83.333% center/1px 8px no-repeat,
+    url(/tidal/Vector6.svg) 91.667% center/1px 8px no-repeat; }
+.hero-title span:first-child::before { content:"FAHRI"; color:var(--accent); position:absolute; left:0; top:100%; transform:scaleY(-1); opacity:.16; filter:blur(7px); mask-image:linear-gradient(transparent 74%,black); }
 .home-page { overflow:clip; }
-.hero strong { font-weight:500; font-size:1.125rem; }
+.hero strong { display:block; font-weight:500; font-size:1.125rem; }
 .hero > p:not(.section-label) { max-width:34rem; margin:1.2rem 0 1.6rem; }
 .cta,.actions .cta { display:inline-flex; align-items:center; gap:.75rem; padding:.7rem 1.3rem; background:var(--accent); color:var(--background); border-radius:8px; font-size:.875rem; font-weight:600; text-decoration:none; }
 .cta::after,.project-content a::after { content:""; width:13px; height:13px; background:url(/tidal/Icon.svg) center/contain no-repeat; }
@@ -87,12 +97,27 @@ html { scroll-padding-top: 56px; }
 #contact .cta::after { content:none; }
 #contact .contact-links { margin-top:1.75rem; font-size:.875rem; }
 @media (prefers-reduced-motion:no-preference) {
-  .hero-title { animation:settle .75s ease-out; }
-  @keyframes settle { from { transform:translateY(10px); opacity:.7; } }
+  .hero-title span { animation:surface .75s cubic-bezier(.2,.7,.25,1) .12s backwards; }
+  .hero-title span:nth-child(2) { animation-delay:.26s; }
+  .hero-title span:last-child { animation-delay:.4s; }
+  .hero-title span:first-child::before { animation:ripple 2.2s ease-in-out .65s backwards; }
+  .hero .actions,.hero strong,.hero > p:not(.section-label) { animation:surface .45s ease-out .55s backwards; }
+  .scroll { animation:surface .7s ease-out 1.2s backwards; }
+  @keyframes surface { from { translate:0 18px; opacity:0; filter:blur(8px); } }
+  @keyframes ripple {
+    from { translate:0 4px; opacity:0; }
+    35% { translate:0 -7px; }
+    70% { translate:0 2px; }
+  }
+  .cta,.contact-links a { transition:transform .18s ease, translate .18s ease; }
+  .cta:active { transform:scale(.97); }
+  @media (hover:hover) {
+    .contact-links a:hover,.cta:hover { translate:0 -2px; }
+  }
 }
 @media(max-width:40rem) {
   .hero-title { font-size:17vw; }
-  .hero { min-height:auto; }
+  .hero { min-height:calc(100svh - 56px); display:flex; flex-direction:column; justify-content:center; }
   .site-header nav { gap:.8rem; }
   .site-footer { flex-wrap:wrap; }
 }

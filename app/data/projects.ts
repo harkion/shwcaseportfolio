@@ -19,7 +19,7 @@ export const projects: ProjectSummary[] = [
   {
     title: "Night Light",
     status: "Completed · Studio Krom",
-    description: "A team project with Studio Krom exploring the question “Who Owns the Night?” through nightlife stories on a 3D street.",
+    description: "Our team explored “Who Owns the Night?” through a 3D street filled with stories from Eindhoven’s nightlife.",
     href: "/projects/who-owns-the-night",
     logoSrc: "/projects/who-owns-the-night/night light logo.png",
   },
@@ -27,7 +27,7 @@ export const projects: ProjectSummary[] = [
     title: "Adim",
     status: "In development · Personal project",
     description:
-      "I'm building a SwiftUI app for my Turkish-speaking mother to practise Dutch and English.",
+      "I’m building a SwiftUI app for my Turkish-speaking mother to practise Dutch and English.",
     href: "/projects/adim",
     logoSrc: "/projects/adim/app-icon-original.png",
   },
@@ -35,7 +35,7 @@ export const projects: ProjectSummary[] = [
     title: "Building this portfolio",
     status: "In progress · Personal project",
     description:
-      "I'm learning Next.js by building this portfolio. Here's how I turned repeated card markup into one reusable component.",
+      "I’m learning Next.js by building this portfolio. Here’s how I turned repeated card markup into one reusable component.",
     href: "/projects/portfolio",
     logoSrc: "/projects/portfolio/portfolio-preview.png",
     previewAlt: "Portfolio hero with the name Fahri Can Genc in three staggered lines on a navy background.",
@@ -55,7 +55,7 @@ export const previousProjects: ProjectSummary[] = [
     title: "Game companion app",
     status: "Group project",
     description:
-      "I worked on Settings and added a live text preview so players could see their chosen text size before returning to the game.",
+      "I redesigned game setup and avatar selection, then built a live text-size preview so players could check readability without leaving Settings.",
     href: "/projects/game-companion",
     logoSrc: "/projects/game-companion/gamelogo 1.png",
   },
