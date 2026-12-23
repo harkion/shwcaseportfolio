@@ -33,7 +33,7 @@ export default function PortfolioPage() {
         ]} />
       </CaseChapter>
       <CaseChapter id="structure" depth={60} label="Development decisions" title="Shared structure, individual stories">
-        <p>The homepage and Previous work each read their own list from <code>projects.ts</code>. Both use the same card. Adding ZEST ZOO to the archive meant giving it an entry and a detail page, without adding another card layout to the homepage.</p>
+        <p>The homepage and Previous work each read their own list from <code>projects.ts</code>. Both use the same card. Adding Zest Zoo to the archive meant giving it an entry and a detail page, without adding another card layout to the homepage.</p>
         <p>I used the same approach for the case studies. The shared component handles project facts and navigation. Each page chooses its chapters, so Flik can show a completed walkthrough while Adim ends with development notes.</p>
       </CaseChapter>
       <CaseChapter id="progress" depth={80} label="In progress" title="Continuing to learn">

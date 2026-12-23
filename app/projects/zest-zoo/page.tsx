@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import CaseStudy, { CaseChapter, CaseVideo } from "../../components/CaseStudy";
 
 export const metadata: Metadata = {
-  title: "ZEST ZOO | Fahri Can Genc",
+  title: "Zest Zoo | Fahri Can Genc",
   description: "A personal SwiftUI fitness app exploring a five-question coach quiz and three animal-themed interfaces.",
 };
 
@@ -30,12 +30,12 @@ export default function ZestZooPage() {
       </CaseChapter>
       <CaseChapter id="experience" depth={40} label="Inside the app" title="A four-minute movement break">
         <div className="workout-flow">
-          <ProjectImages project="zest-zoo" shape="phone" screens={[
+          <ProjectImages project="zest-zoo" shape="phone" carousel="Workout screens" screens={[
             ["dashboard", "Home with Coach Squirrel and a Start Movement button", "Start a session from Home and see weekly progress."],
             ["squirrel", "Staircase Sprint timer showing 3:59 remaining", "Pause the countdown or skip the exercise."],
           ]} />
           <figure>
-            <CaseVideo src="/projects/zest-zoo/demo.mp4" poster="/projects/zest-zoo/coach.png" label="ZEST ZOO walkthrough" />
+            <CaseVideo src="/projects/zest-zoo/demo.mp4" poster="/projects/zest-zoo/coach.png" label="Zest Zoo walkthrough" />
             <figcaption>Play the walkthrough from the last question to the workout.</figcaption>
           </figure>
         </div>
@@ -50,7 +50,7 @@ export default function ZestZooPage() {
         </div>
       </CaseChapter>
       <CaseChapter id="practice" depth={80} label="Related practice" title="Exploring SwiftUI with Zone In">
-        <p>I practised SwiftUI in a separate experiment called Zone In. In ZEST ZOO, I used SwiftUI to connect the quiz to the coach’s Home screen. The walkthrough shows the squirrel’s timed workout running in the iPhone simulator.</p>
+        <p>I practised SwiftUI in a separate experiment called Zone In. In Zest Zoo, I used SwiftUI to connect the quiz to the coach’s Home screen. The walkthrough shows the squirrel’s timed workout running in the iPhone simulator.</p>
       </CaseChapter>
     </CaseStudy>
   );

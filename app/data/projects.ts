@@ -35,6 +35,7 @@ export const projects: ProjectSummary[] = [
   },
   {
     title: "Building this portfolio",
+    repository: "https://github.com/harkion/shwcaseportfolio",
     status: "In progress · Personal project",
     description:
       "I’m learning Next.js by building this portfolio. Here’s how I turned repeated card markup into one reusable component.",
@@ -46,7 +47,7 @@ export const projects: ProjectSummary[] = [
 
 export const previousProjects: ProjectSummary[] = [
   {
-    title: "ZEST ZOO",
+    title: "Zest Zoo",
     repository: "https://github.com/harkion/Zest-Zoo",
     status: "Personal project",
     description:

@@ -23,7 +23,7 @@ export default function GameCompanionPage() {
         { label: "Technology", value: "Flutter" },
       ]}>
       <CaseChapter id="flows" depth={20} label="The idea" title="Creating or joining a game">
-        <p>I started on paper, sketching the steps missing from the game setup. I then explored two paths in Figma: creating a game and joining one that someone else had already started. I also worked on avatar selection and Settings.</p>
+        <p>I started on paper, sketching the steps missing from the game setup. I then explored two paths in Figma: creating a game and joining one that someone else had already started. In my Figma designs, a host can share a QR code or a PIN. A player can scan the code or enter the PIN to join. I also worked on avatar selection and Settings.</p>
       </CaseChapter>
       <CaseChapter id="settings" depth={40} label="Inside the app" title="Making text size easier to judge">
         <div className="case-columns">
@@ -36,7 +36,7 @@ export default function GameCompanionPage() {
             <p>I added a sample of text beside the control. As players adjusted the size, the sample changed with it. They could compare sizes without leaving Settings.</p>
           </div>
         </div>
-        <ProjectImages project="game-companion" shape="phone" screens={[
+        <ProjectImages project="game-companion" shape="phone" carousel="Text size comparison" screens={[
           ["settings","Settings with the default text size","At 100%, the sample shows the starting text size."],
           ["preview","Live preview with larger text","Dragging the slider enlarges the sample before the change is applied."],
         ]} />

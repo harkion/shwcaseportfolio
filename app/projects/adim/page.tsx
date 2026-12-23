@@ -45,7 +45,7 @@ export default function AdimPage() {
       </CaseChapter>
       <CaseChapter id="development" depth={60} label="Development notes" title="A flower for each practice day">
         <p>In the current SwiftUI build, a small orchid sits under each date in the weekly and monthly calendars. An outline marks a day without practice. Completing a lesson fills the petals with purple.</p>
-        <ProjectImages project="adim" shape="tablet" screens={[
+        <ProjectImages project="adim" shape="tablet" carousel="Adim on iPad" screens={[
           ["completion","Turkish lesson summary with Filiz, a badge and the phrase Ik ben moe","iPad preview: a learner can revisit a phrase before continuing."],
           ["garden","Nine labelled flowers in the Turkish flower collection","iPad preview: the collection shows the flowers a learner can discover."],
         ]} />
