@@ -1,8 +1,10 @@
+import { existsSync } from "node:fs";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { projects, previousProjects } from "../data/projects";
 import CaseReveal from "./CaseReveal";
+import ContactLinks from "./ContactLinks";
 
 type Fact = { label: string; value: string };
 
@@ -37,7 +39,7 @@ export default function CaseStudy({
 
   return (
     <main className="case-study">
-      {hero ?? (
+      {hero && (process.env.NODE_ENV === "development" || existsSync(`public${href}/hero.png`)) ? hero : (
         <div className={`case-hero${project.previewAlt ? " case-hero--screen" : ""}`}>
           {project.logoSrc && (
             <Image
@@ -128,10 +130,7 @@ export default function CaseStudy({
           </nav>
           <div>
               <h2>Get in touch</h2>
-              <p>Interested in my work?</p>
-              <Link className="case-back" href="/#contact">
-                Visit the contact section →
-              </Link>
+              <ContactLinks />
           </div>
           <Link className="case-back case-back-bottom" href={backHref}>
             ← {backLabel}

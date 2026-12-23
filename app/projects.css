@@ -1,5 +1,5 @@
 .project-card {
-  /* margin-top: 2rem; */
+  position: relative;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 0.75rem;
@@ -179,6 +179,9 @@
   gap: 1rem;
   margin-top: 2rem;
 }
+.export-row figure { margin:0; min-width:0; }
+.export-row figcaption { margin-top:1rem; color:var(--text-secondary); font-size:.875rem; }
+.export-phone .export-frame img { border-radius:12% / 5.5%; }
 .export-frame { position: relative; aspect-ratio: 16 / 10; }
 .export-frame img { object-fit: contain; }
 .export-hero { margin: 0; background: var(--surface); }
@@ -186,7 +189,7 @@
 .export-phone { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
 .export-phone .export-frame {
   width: min(100%, 13.75rem);
-  justify-self: center;
+  margin-inline:auto;
   aspect-ratio: 9 / 19.5;
 }
 .case-intro-media .export-phone {
@@ -225,7 +228,7 @@
 
 .case-hero {
   position: relative;
-  height: clamp(18rem, 50svh, 36rem);
+  height: clamp(16rem, 28.5vw, 36rem);
   background: var(--surface);
 }
 
@@ -268,7 +271,7 @@
 }
 
 .case-intro .case-back {
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.75rem;
 }
 
 .case-back:hover {
@@ -481,7 +484,24 @@
   .case-depth-20 .case-container > div > p { margin:0; }
 }
 
-.case-back-bottom { margin-top: 3rem; }
+.case-back-bottom { margin-top: 2.5rem; border-top: 1px solid #ffffff1a; padding-top: 2rem; display:flex; }
+.case-onward .contact-links { font-size:.875rem; }
+.case-depth span { color:var(--text-secondary); }
+.case-onward .case-depth span { color:inherit; }
+.case-intro-media .export-phone:has(> :only-child) { grid-template-columns:1fr; }
+.export-phone .export-guide { align-content:end; padding-bottom:1.75rem; }
+.export-hero .export-guide { border:none; border-radius:0; }
+.export-guide small,.export-guide code { font-family:var(--mono-font), monospace; }
+.project-content a::before { content:""; position:absolute; inset:0; }
+.project-card:focus-within { outline:2px solid var(--accent); outline-offset:4px; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .project-card:not(.project-card--draft) { transition:transform .35s cubic-bezier(.2,.8,.25,1.15),border-color .18s; }
+  .project-card:has(a:hover) { transform:translateY(-5px) rotate(.3deg); border-color:var(--accent); }
+}
+@media (max-width:40rem) {
+  .case-navigation { gap:1.75rem; }
+  .export-phone:not(.case-intro-media *) { grid-template-columns:1fr; }
+}
 
 @media (min-width: 50rem) {
   .case-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem; }
