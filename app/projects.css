@@ -265,12 +265,12 @@
 
 .workout-flow {
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-columns:minmax(0,2fr) minmax(0,1fr);
   gap:clamp(1rem,3vw,2rem);
 }
-.workout-flow > figure { padding-top: 3.75rem; }
+
 .workout-flow figure { margin:0; min-width:0; }
-.workout-flow .video-device { width:min(100%,13.75rem); margin:0 auto; }
+.workout-flow .video-device { width:min(100%,17rem); margin:0 auto; }
 .workout-flow figcaption {
   color:var(--text-secondary);
   font-size:.875rem;
@@ -632,6 +632,48 @@ html:not(.dark) [data-device="phone"], .device-hero .export-row:nth-child(2) [da
   background: black;
   object-fit: contain;
 }
+/* Real recordings include the island. Keep the bezel but omit its camera. */
+[data-device="phone"]:is([data-native-island], .video-device)::after {
+  clip-path: polygon(evenodd, 0 0,100% 0,100% 100%,0 100%,0 0,
+    30% 3%,70% 3%,70% 10%,30% 10%,30% 3%);
+}
+[data-device="android"] {
+  --frame: url("/devices/android.png");
+  --screen-x: 1.8%;
+  --screen-y: .85%;
+  --corners: 4% / 2%;
+  aspect-ratio: 428 / 908;
+}
+[data-device="android"] > img {
+  object-fit: fill;
+}
+/* Launch screens include their own Android system bars. */
+.device-hero:has([data-device="android"]) {
+  --screen: min(34vw, 12rem);
+}
+.device-hero [data-device="android"]::after {
+  clip-path: polygon(evenodd, 0 0,100% 0,100% 100%,0 100%,0 0,
+    5% 1.5%,95% 1.5%,95% 98.5%,5% 98.5%,5% 1.5%);
+}
+/* The Settings captures start halfway through the status bar.
+   Leave room for the complete bar supplied by the Android frame. */
+.screen-carousel [data-device="android"] {
+  background: linear-gradient(#cbc7d0 10%, #fcfcfc 10%);
+  border-radius: 6% / 3%;
+}
+.screen-carousel [data-device="android"] > img {
+  top: 5.5% !important;
+  height: 92% !important;
+  clip-path: inset(1.5% 0 0);
+  border-radius: 0;
+}
+.screen-grid {
+  display:grid;
+  grid-auto-flow:column;
+  grid-auto-columns:minmax(0,1fr);
+  align-items:start;
+  gap:1rem;
+}
 .screen-carousel {
   width:100%;
   margin:2rem auto;
@@ -640,8 +682,8 @@ html:not(.dark) [data-device="phone"], .device-hero .export-row:nth-child(2) [da
 }
 .screen-carousel .export-row, .screen-carousel figure { margin:0; }
 .screen-carousel .export-row { grid-template-columns: minmax(0,1fr); }
-.screen-carousel .export-frame, .design-screen { max-width:min(100% - 1rem, 27svh, 17rem); }
-.screen-carousel .export-tablet .export-frame { max-width:min(100% - 1rem, 42svh, 24rem); }
+.screen-carousel .export-frame, .design-screen { max-width:min(100% - 1rem, 17rem); }
+.screen-carousel .export-tablet .export-frame { max-width:min(100% - 1rem, 24rem); }
 .screen-carousel .export-phone .export-frame { width:100%; }
 .screen-controls {
   display:flex;

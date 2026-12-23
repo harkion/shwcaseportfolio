@@ -78,7 +78,7 @@ export default function FlikPage() {
 
       </CaseChapter>
       <CaseChapter id="decisions" depth={60} label="Decisions & development" title="Design decisions">
-        <div className="case-columns">
+        <div className="decision-row">
           <div>
             <h3>Three ways to choose a budget</h3>
             <p>In my design explorations, I compared buttons, a slider, and a swipe interaction for the same three price ranges: €, €€, and €€€. The question was how to make those choices clear before someone touched the screen.</p>
@@ -92,7 +92,7 @@ export default function FlikPage() {
             [2565,1027,636,"Cooking habits complete the preference questions."],
           ]} />
         </div>
-        <div className="case-columns decision-row">
+        <div className="decision-row">
           <div>
             <h3>Development decisions</h3>
             <p>Onboarding asks about dietary restrictions, cuisine preferences, budget and cooking habits. I kept the mood check separate so it can run again each time someone opens Flik.</p>

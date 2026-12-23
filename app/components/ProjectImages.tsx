@@ -12,13 +12,15 @@ type Props = {
 
 // Server-rendered: missing exports are guides locally and omitted in production.
 export default function ProjectImages({ project, carousel, shape = "wide", screens }: Props) {
+  const device = project === "game-companion" ? "android" : shape;
+  const nativeIsland = project === "flik" || project === "zest-zoo";
   const items = screens.map(([name, description, caption]) => {
     const file = `projects/${project}/${name}.png`;
     const ready = existsSync(path.join(process.cwd(), "public", file));
     if (!ready && process.env.NODE_ENV !== "development") return null;
     return (
       <figure key={file}>
-        <div className="export-frame" data-device={ready ? shape : undefined}>
+        <div className="export-frame" data-native-island={nativeIsland || undefined} data-device={ready ? device : undefined}>
           {ready ? (
             <Image src={`/${file}`} alt={description} fill
               sizes={shape === "phone" ? "240px" : shape === "tablet" ? "420px" : "100vw"} />
@@ -36,7 +38,7 @@ export default function ProjectImages({ project, carousel, shape = "wide", scree
   });
   if (!items.some(Boolean)) return null;
   if (carousel && items.filter(Boolean).length > 1) {
-    return <ScreenCarousel label={carousel}>{items.map((item, i) => item && (
+    return <ScreenCarousel label={carousel} minWidth={shape === "tablet" ? 320 : 205}>{items.map((item, i) => item && (
       <div key={screens[i][0]} className={`export-row export-${shape}`}>{item}</div>
     ))}</ScreenCarousel>;
   }
