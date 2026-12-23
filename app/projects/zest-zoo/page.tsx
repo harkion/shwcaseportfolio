@@ -35,7 +35,7 @@ export default function ZestZooPage() {
             ["squirrel", "Staircase Sprint timer showing 3:59 remaining", "Pause the countdown or skip the exercise."],
           ]} />
           <figure>
-            <CaseVideo src="/projects/zest-zoo/demo.mp4" poster="/projects/zest-zoo/coach.png" label="Zest Zoo walkthrough" />
+            <CaseVideo autoPlay src="/projects/zest-zoo/demo.mp4" poster="/projects/zest-zoo/coach.png" label="Zest Zoo walkthrough" />
             <figcaption>Play the walkthrough from the last question to the workout.</figcaption>
           </figure>
         </div>
