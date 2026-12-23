@@ -1,4 +1,3 @@
-import { existsSync } from "node:fs";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -14,7 +13,6 @@ export default function CaseStudy({
   facts,
   introduction,
   media,
-  hero,
   artwork,
   children,
   endDepth = 100,
@@ -25,7 +23,6 @@ export default function CaseStudy({
   media?: ReactNode;
   children: ReactNode;
   endDepth?: 80 | 100;
-  hero?: ReactNode;
   artwork?: ReactNode;
 }) {
   const allProjects = [...projects, ...previousProjects];
@@ -41,7 +38,7 @@ export default function CaseStudy({
 
   return (
     <main className="case-study">
-      {artwork ?? (hero && (process.env.NODE_ENV === "development" || existsSync(`public${href}/hero.png`)) ? hero : (
+      {artwork ?? (
         <div className={`case-hero${project.previewAlt ? " case-hero--screen" : ""}`}>
           {project.previewAlt && project.logoSrc ? (
             <div data-device="wide" className="portfolio-device">
@@ -56,7 +53,7 @@ export default function CaseStudy({
             />
           )}
         </div>
-      ))}
+      )}
 
       <section className="case-band case-intro" aria-labelledby="project-title">
         <div className="case-container">

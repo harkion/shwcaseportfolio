@@ -10,9 +10,13 @@ export const metadata: Metadata = {
 export default function AdimPage() {
   return (
     <CaseStudy href="/projects/adim" endDepth={80}
-      hero={<ProjectImages project="adim" shape="hero" screens={[
-          ["hero","Adim language practice overview"],
-        ]} />}
+      artwork={
+        <div className="device-hero">
+          <ProjectImages project="adim" shape="phone" screens={[["lesson", "Dutch phrase practice in Turkish"]]} />
+          <ProjectImages project="adim" shape="tablet" screens={[["garden", "Flower collection on iPad"]]} />
+          <ProjectImages project="adim" shape="phone" screens={[["badge", "First lesson badge"]]} />
+        </div>
+      }
       media={<ProjectImages project="adim" shape="phone" screens={[
           ["lesson","Filiz responds to a Dutch phrase matched to its Turkish meaning","Filiz gives feedback in Turkish after an answer."],
           ["badge","First-step badge and a Dutch phrase on the completion screen","The first badge appears alongside a phrase from the lesson."],

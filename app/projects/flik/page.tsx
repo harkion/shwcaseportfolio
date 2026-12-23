@@ -16,9 +16,13 @@ const moodMedia = (
 export default function FlikPage() {
   return (
     <CaseStudy href="/projects/flik"
-      hero={<ProjectImages project="flik" shape="hero" screens={[
-          ["hero","Flik meal and recipe overview"],
-        ]} />}
+      artwork={
+        <div className="device-hero">
+          <ProjectImages project="flik" shape="phone" screens={[["meal-selection-screen", "Flik meal suggestions"]]} />
+          <ProjectImages project="flik" shape="phone" screens={[["meal", "Chicken shawarma meal details"]]} />
+          <ProjectImages project="flik" shape="phone" screens={[["recipe", "Step-by-step recipe instructions"]]} />
+        </div>
+      }
       facts={[
         { label: "Project type", value: "Mobile application" },
         { label: "Scope", value: "Design & development" },

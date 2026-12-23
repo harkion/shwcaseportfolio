@@ -10,9 +10,13 @@ export const metadata: Metadata = {
 export default function GameCompanionPage() {
   return (
     <CaseStudy href="/projects/game-companion"
-      hero={<ProjectImages project="game-companion" shape="hero" screens={[
-          ["hero","Game setup and avatar selection"],
-        ]} />}
+      artwork={
+        <div className="device-hero">
+          <ProjectImages project="game-companion" shape="phone" screens={[["settings", "Text size in Settings"]]} />
+          <ProjectImages project="game-companion" shape="phone" screens={[["start screen-gc", "Sociality splash screen"]]} />
+          <ProjectImages project="game-companion" shape="phone" screens={[["preview", "Larger text in the live preview"]]} />
+        </div>
+      }
       facts={[
         { label: "Project type", value: "Group project" },
         { label: "My contribution", value: "Flow sketches, Figma designs & Settings" },
