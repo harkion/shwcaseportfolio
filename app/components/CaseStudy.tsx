@@ -1,3 +1,4 @@
+import HeroWater from "./HeroWater";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -57,6 +58,7 @@ export default function CaseStudy({
       )}
 
       <section className="case-band case-intro" aria-labelledby="project-title">
+        <HeroWater zone="about" />
         <div className="case-container">
           <Link className="case-back" href={backHref}>
             ← {backLabel}
@@ -109,6 +111,7 @@ export default function CaseStudy({
         className="case-band case-onward"
         aria-labelledby="continue-title"
       >
+        <HeroWater zone="contact" />
         <div className="case-container">
           <p className="case-depth" id="continue-title">
             <span>−{endDepth} M</span> Continue exploring

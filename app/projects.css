@@ -559,6 +559,8 @@
   justify-content: center;
   gap: min(4vw, 3rem);
   padding: clamp(2rem, 4vw, 4rem) 0;
+}
+.case-study > :is(.device-hero,.street-hero,.case-hero--screen) {
   background: radial-gradient(ellipse at bottom, color-mix(in srgb, var(--accent) 12%, var(--surface)), var(--surface) 75%);
 }
 .device-hero .export-row { margin: 0; width: var(--screen); }

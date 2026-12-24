@@ -10,6 +10,13 @@ export const metadata: Metadata = {
 export default function ZestZooPage() {
   return (
     <CaseStudy href="/projects/zest-zoo"
+      artwork={
+        <div className="device-hero">
+          <ProjectImages project="zest-zoo" shape="phone" screens={[["quiz", "Workout preferences"]]} />
+          <ProjectImages project="zest-zoo" shape="phone" screens={[["dashboard", "Zest Zoo workout dashboard"]]} />
+          <ProjectImages project="zest-zoo" shape="phone" screens={[["coach", "Zipi the squirrel coach"]]} />
+        </div>
+      }
 
       facts={[
         { label: "Project type", value: "Personal project · iOS app" },

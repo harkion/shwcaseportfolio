@@ -41,6 +41,8 @@ html { scroll-padding-top: 56px; }
 .section-label,.scroll { font:600 .625rem/1.5 var(--mono-font),monospace; text-transform:uppercase; letter-spacing:.19em; }
 .section-label { display:flex; align-items:center; gap:.75rem; color:var(--accent); margin:0 0 2.75rem; }
 .section-label span { color:var(--text-secondary); margin-right:.75rem; }
+.section-label [role="img"] { min-width:6ch; }
+#contact .section-label [role="img"] { min-width:7ch; }
 .section-label::before { content:""; width:20px; height:1px; background:currentColor; }
 .hero {
   min-height:calc(100svh - 56px); padding-block:clamp(2.5rem,5vw,3.5rem) 2rem;
@@ -100,10 +102,7 @@ html { scroll-padding-top: 56px; }
 #about { background:var(--depth-50); }
 #contact { background:var(--depth-100); color:var(--text-on-depth-100); }
 #about p,#contact h2 { font:700 clamp(1.75rem,3vw,2.5rem)/1.2 var(--heading); letter-spacing:-.035em; color:inherit; max-width:44rem; margin:0 0 2.5rem; }
-.case-onward { background:url(/tidal/Vector18.svg) 32.55% 18.94% / 135.21% 2.27% no-repeat,
-    url(/tidal/Vector19.svg) 32.55% 40.9% / 135.21% 1.86% no-repeat,
-    url(/tidal/Vector20.svg) 32.55% 62.71% / 135.21% 1.64% no-repeat,
-    url(/tidal/Vector21.svg) 32.55% 84.43% / 135.21% 1.44% no-repeat,var(--depth-100); color:var(--text-on-depth-100); }
+.case-study :is(.case-intro,.case-onward) { position:relative; isolation:isolate; }
 #contact h2 { font-size:clamp(2rem,4vw,3.5rem); }
 #contact p,#contact span { color:inherit; }
 #contact .cta { margin-top:1rem; background:var(--text-on-depth-100); color:var(--depth-100); }

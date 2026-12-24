@@ -1,3 +1,4 @@
+import Depth from "./components/Depth";
 import HeroWater from "./components/HeroWater";
 import ContactLinks, { emailHref } from "./components/ContactLinks";
 import CaseReveal from "./components/CaseReveal";
@@ -60,7 +61,7 @@ export default function Home() {
 
         <section id="about" aria-labelledby="about-title">
           <HeroWater zone="about" />
-          <h2 className="section-label" id="about-title"><span>−50 M</span> About</h2>
+          <h2 className="section-label" id="about-title"><Depth from={20} to={50} /> About</h2>
           <CaseReveal>
             <p>I’m Fahri Can Genc. I design and build websites and mobile apps, from the first sketch to the interactions you can try.</p>
           </CaseReveal>
@@ -68,7 +69,7 @@ export default function Home() {
         </section>
         <section id="contact" aria-labelledby="contact-title">
           <HeroWater zone="contact" />
-          <p className="section-label"><span>−100 M</span> Contact</p>
+          <p className="section-label"><Depth from={50} to={100} /> Contact</p>
           <CaseReveal><h2 id="contact-title">Have something worth building?</h2></CaseReveal>
           <p>I’m open to web and mobile projects, collaborations, and conversations about new ideas.</p>
           <a className="cta" href={emailHref}>Send an email</a>
