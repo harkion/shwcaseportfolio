@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 export default function PortfolioPage() {
   return (
     <CaseStudy href="/projects/portfolio"
+      media={false}
       artwork={<DeviceScene src="/projects/portfolio/portfolio-preview.png" alt="Fahri Can Genc portfolio homepage on a MacBook" />}
       facts={[
         { label: "Project type", value: "Personal project" },

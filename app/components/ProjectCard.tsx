@@ -10,7 +10,8 @@ export default function ProjectCard({
   logoSrc,
   previewAlt,
   index,
-}: ProjectSummary & { index?: number }) {
+  heading: Heading = "h3",
+}: ProjectSummary & { index?: number; heading?: "h2" | "h3" }) {
   const [state, category] = status.split(" · ");
   return (
     <article className="project-card">
@@ -30,7 +31,7 @@ export default function ProjectCard({
 
       <div className="project-content">
         {index !== undefined && <small>−{20 + index * 2} M · 0{index + 1}</small>}
-        <div className="card-heading"><h3>{title}</h3>
+        <div className="card-heading"><Heading>{title}</Heading>
           {category && <span className="badge" data-state={state}>{state}</span>}
         </div>
         <small>{category ?? state}</small>

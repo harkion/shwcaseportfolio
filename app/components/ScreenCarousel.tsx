@@ -42,7 +42,9 @@ export default function ScreenCarousel({ label, children, minWidth = 205 }: { mi
   useEffect(() => {
     if (!compact || !playing || !visible) return;
     const timer = window.setInterval(() => {
-      if (!document.hidden && !container.current?.matches(":hover")) setIndex(i => (i + 1) % count);
+      if (!document.hidden && !container.current?.matches(":hover:not(:has(.screen-playback:hover))")) {
+        setIndex(i => (i + 1) % count);
+      }
     }, 6000);
     return () => window.clearInterval(timer);
   }, [compact, playing, visible, count]);
@@ -76,6 +78,10 @@ export default function ScreenCarousel({ label, children, minWidth = 205 }: { mi
         <button type="button" aria-label="Previous screen" onClick={() => move(-1)}>←</button>
         <span aria-live={playing ? "off" : "polite"} aria-atomic="true">{index + 1} / {slides.length}</span>
         <button type="button" aria-label="Next screen" onClick={() => move(1)}>→</button>
+        <button type="button" className="screen-playback"
+          onClick={() => setPlaying(current => !current)}>
+          {playing ? "Pause" : "Play"}
+        </button>
       </div>}
       {compact ? slides[index] : <div className="screen-grid">{slides}</div>}
     </div>

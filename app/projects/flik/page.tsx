@@ -36,8 +36,9 @@ export default function FlikPage() {
     <CaseStudy href="/projects/flik"
       artwork={
         <div className="flik-hero">
+          <Image className="flik-backdrop" src="/projects/flik/handheld.png" alt="" fill sizes="320px" />
           <div className="flik-photo">
-            <Image src="/projects/flik/handheld.png" alt="" fill preload sizes="(max-width: 800px) 800px, 100vw" />
+            <Image src="/projects/flik/handheld.png" alt="" fill preload sizes="864px" />
             <Image className="flik-display" src="/projects/flik/meal-selection-screen.png"
               alt="Flik suggesting grilled chicken shawarma on an iPhone held in a kitchen"
               width={460} height={996} preload />

@@ -1,14 +1,39 @@
+.held {
+  max-width: 50rem;
+  margin: 2rem auto;
+  border-radius: 1rem;
+}
+.held svg { display: block; width: 100%; }
+
+.stage, .phones, .held {
+  background: radial-gradient(ellipse at 50% 35%, #f6f8f8, #d6e1e5);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.phones svg {
+  display: block;
+  width: 100%;
+  margin: auto;
+  /* The supplied device PNGs have opaque white canvases. */
+  mix-blend-mode: multiply;
+}
+
+.phones:not(.detail) svg {
+  max-width: clamp(24rem, 55svh, 33rem);
+}
+
+.detail { border-radius: 1rem; }
+
 .stage {
   display: grid;
   place-items: center;
-  background: white;
-  overflow: hidden;
   perspective: 90rem;
 }
 
 .laptop {
-  width: min(81%, 43rem);
-  margin: min(6vw, 4rem) auto;
+  width: min(86%, clamp(24rem, 54svh, 32rem));
+  margin: min(6vw, 4svh, 2rem) auto;
   transform: rotateY(-12deg) rotateX(5deg) rotateZ(-3deg);
   filter: drop-shadow(0 12px 10px #16233424);
 }

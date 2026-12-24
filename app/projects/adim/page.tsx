@@ -1,4 +1,4 @@
-import PhoneScene from "../../components/PhoneScene";
+import PhoneScene, { AdimHands } from "../../components/PhoneScene";
 import ProjectImages from "../../components/ProjectImages";
 import type { Metadata } from "next";
 import CaseStudy, { CaseChapter } from "../../components/CaseStudy";
@@ -37,6 +37,7 @@ export default function AdimPage() {
         </div>
         <h3>Feedback in Turkish</h3>
         <p>I gave Filiz, the lesson guide, a Turkish voice and small gestures. I kept her painted expression and dropped the lip animation. In the Dutch lessons, a correct answer, a completed lesson and a new badge now have distinct reactions. I’m still checking how noticeable the sounds and animations are on iPad.</p>
+        <AdimHands />
         <h3>Listening and matching cards</h3>
         <ProjectImages project="adim" shape="phone" carousel="Practice and matching cards" screens={[
           ["practice","Pratik with a Dutch sentence and its Turkish translation","Pratik lets my mother replay a sentence at normal speed or slow it down."],

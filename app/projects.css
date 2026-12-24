@@ -82,9 +82,50 @@
   margin-top: 2rem;
 }
 
+.previous-work > section { padding-block: clamp(2rem, 4vw, 4rem); }
+.previous-work .case-back { font-size: .875rem; }
+.previous-work h1 { margin: 1rem 0 .75rem; font-size: clamp(2rem, 4vw, 3.5rem); }
+.previous-work .card-heading h2 { margin: 0; font-size: 1.25rem; color: var(--foreground); }
+.previous-work .project-content > a {
+  min-height: 44px;
+  background: var(--accent);
+  color: var(--background);
+}
+.previous-work .project-content > a::after {
+  background: currentColor;
+  mask: url(/tidal/Icon1.svg) center / contain no-repeat;
+}
+
+@media (max-width: 40rem) {
+  body:has(.case-study, .previous-work) .site-header nav { gap: .25rem; }
+  body:has(.case-study, .previous-work) .site-header nav :is(a,button) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: .25rem;
+  }
+  :is(.case-study, .previous-work) .contact-links a, .case-study .case-repo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
 @media (min-width: 60rem) {
   .archive-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 23rem) {
+  body:has(.case-study, .previous-work) .site-name {
+    font-size: 0;
+  }
+  body:has(.case-study, .previous-work) .site-name::before {
+    content: "FCG";
+    font-size: .875rem;
   }
 }
 
@@ -691,7 +732,7 @@ html:not(.dark) [data-device="phone"], .device-hero .export-row:nth-child(2) [da
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:1.25rem;
+  gap:clamp(.65rem, 3.5vw, 1.25rem);
   margin-bottom:1rem;
   font: .85rem var(--mono-font);
 }
@@ -706,6 +747,11 @@ html:not(.dark) [data-device="phone"], .device-hero .export-row:nth-child(2) [da
   cursor:pointer;
 }
 .screen-controls button:is(:hover,:focus-visible) { border-color:currentColor; }
+.screen-controls .screen-playback {
+  width: 4.5rem;
+  border-radius: 2rem;
+  font: 600 .8125rem var(--body-font), sans-serif;
+}
 .design-screen { margin:auto; }
 .design-screen svg { overflow:hidden; }
 .screen-carousel figcaption, .street-demo figcaption {
@@ -722,15 +768,25 @@ html:not(.dark) [data-device="phone"], .device-hero .export-row:nth-child(2) [da
 
 
 .flik-hero {
+  position: relative;
+  isolation: isolate;
   display: grid;
   justify-items: center;
   grid-template-columns: minmax(0, 1fr);
   overflow: hidden;
   background: #10231e;
 }
+.flik-hero .flik-backdrop {
+  position: absolute;
+  object-fit: cover;
+  transform: scale(1.12);
+  filter: blur(24px) brightness(.7);
+  z-index: -1;
+}
 .flik-photo {
   position: relative;
-  width: clamp(46rem, 100%, 90rem);
+  width: clamp(40rem, 88svh, 54rem);
+  mask-image: linear-gradient(to right, transparent, black 14% 86%, transparent);
   aspect-ratio: 2;
 }
 /* Keep the original app capture aligned to the glass in the 1774 × 887 photo. */
