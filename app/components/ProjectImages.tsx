@@ -1,3 +1,4 @@
+import DeviceScene from "./DeviceScene";
 import ScreenCarousel from "./ScreenCarousel";
 import { existsSync } from "node:fs";
 import path from "node:path";
@@ -20,7 +21,9 @@ export default function ProjectImages({ project, carousel, shape = "wide", scree
     if (!ready && process.env.NODE_ENV !== "development") return null;
     return (
       <figure key={file}>
-        <div className="export-frame" data-native-island={nativeIsland || undefined} data-device={ready ? device : undefined}>
+        {ready && shape === "tablet" ? (
+          <DeviceScene tablet src={`/${file}`} alt={description} />
+        ) : <div className="export-frame" data-native-island={nativeIsland || (project === "adim" && name === "feedback") || undefined} data-device={ready ? device : undefined}>
           {ready ? (
             <Image src={`/${file}`} alt={description} fill
               sizes={shape === "phone" ? "240px" : shape === "tablet" ? "420px" : "100vw"} />
@@ -31,7 +34,7 @@ export default function ProjectImages({ project, carousel, shape = "wide", scree
               <code>{name}.png</code>
             </div>
           )}
-        </div>
+        </div>}
         {ready && caption && <figcaption>{caption}</figcaption>}
       </figure>
     );

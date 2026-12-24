@@ -1,4 +1,5 @@
-import ProjectImages from "../../components/ProjectImages";
+import PhoneScene from "../../components/PhoneScene";
+import ScreenCarousel from "../../components/ScreenCarousel";
 import type { Metadata } from "next";
 import CaseStudy, { CaseChapter } from "../../components/CaseStudy";
 
@@ -10,12 +11,7 @@ export const metadata: Metadata = {
 export default function GameCompanionPage() {
   return (
     <CaseStudy href="/projects/game-companion"
-      artwork={
-        <div className="device-hero">
-          <ProjectImages project="game-companion" shape="phone" screens={[["logo screen-gc", "InnerGames, HAN University and Fontys launch screen"]]} />
-          <ProjectImages project="game-companion" shape="phone" screens={[["start screen-gc", "Sociality splash screen"]]} />
-        </div>
-      }
+      artwork={<PhoneScene project="game-companion" screens={["start screen-gc"]} alt="Galaxy S26 Ultra showing the Sociality launch screen" />}
       facts={[
         { label: "Project type", value: "Group project" },
         { label: "My contribution", value: "Flow sketches, Figma designs & Settings" },
@@ -45,10 +41,16 @@ export default function GameCompanionPage() {
             <p>I put a sample directly below the slider. Dragging changes the sample, and releasing applies the size across the app. A reset brings the text back to 100%, giving players a starting point for comparison.</p>
           </div>
         </div>
-        <ProjectImages project="game-companion" shape="phone" carousel="Text size comparison" screens={[
-          ["settings","Settings with the default text size","At 100%, the sample shows the starting text size."],
-          ["preview","Live preview with larger text","Dragging the slider enlarges the sample before the change is applied."],
-        ]} />
+        <ScreenCarousel label="Text size comparison" minWidth={330}>
+          <figure>
+            <PhoneScene detail project="game-companion" screens={["settings"]} alt="Settings at default text size" />
+            <figcaption>At 100%, the sample shows the starting text size.</figcaption>
+          </figure>
+          <figure>
+            <PhoneScene detail project="game-companion" screens={["preview"]} alt="Live preview with larger text" />
+            <figcaption>Dragging the slider enlarges the sample before the change is applied.</figcaption>
+          </figure>
+        </ScreenCarousel>
       </CaseChapter>
       <CaseChapter id="testing" depth={60} label="Testing" title="Hands-on testing at HAN University">
         <p>I prepared a Flutter debug build so people at HAN University could try the game themselves. During the session, our team saw two problems with avatar selection.</p>

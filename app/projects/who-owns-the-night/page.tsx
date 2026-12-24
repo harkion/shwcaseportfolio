@@ -1,3 +1,4 @@
+import DeviceScene from "../../components/DeviceScene";
 import Image from "next/image";
 
 import type { Metadata } from "next";
@@ -9,13 +10,13 @@ export const metadata: Metadata = {
 };
 
 function StreetScreen({ scene, alt }: {
-  scene: "home" | "bar" | "station" | "story" | "alley";
+  scene: "bar" | "station" | "story" | "alley";
   alt: string;
 }) {
   const src = `/projects/who-owns-the-night/${scene}.jpg`;
   return (
     <a className="street-screen" data-device="wide" href={src} aria-label={`Open full screenshot: ${alt}`}>
-      <Image src={src} alt={alt} width={scene === "home" ? 1456 : 1280} height={scene === "home" ? 904 : 720} sizes="(max-width: 800px) 80vw, 680px" />
+      <Image src={src} alt={alt} width={1280} height={720} sizes="(max-width: 800px) 80vw, 680px" />
     </a>
   );
 }
@@ -24,9 +25,7 @@ export default function WhoOwnsTheNightPage() {
   return (
     <CaseStudy href="/projects/who-owns-the-night"
       artwork={
-        <div className="street-hero">
-          <StreetScreen scene="home" alt="Night Light home screen with the Follow the Light button" />
-        </div>
+        <DeviceScene src="/projects/who-owns-the-night/home.jpg" alt="Night Light home screen with the Follow the Light button" />
       }
       facts={[
         { label: "Project type", value: "Team project" },

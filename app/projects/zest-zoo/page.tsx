@@ -1,3 +1,4 @@
+import PhoneScene from "../../components/PhoneScene";
 import ProjectImages from "../../components/ProjectImages";
 import type { Metadata } from "next";
 import CaseStudy, { CaseChapter, CaseVideo } from "../../components/CaseStudy";
@@ -10,13 +11,7 @@ export const metadata: Metadata = {
 export default function ZestZooPage() {
   return (
     <CaseStudy href="/projects/zest-zoo"
-      artwork={
-        <div className="device-hero">
-          <ProjectImages project="zest-zoo" shape="phone" screens={[["quiz", "Workout preferences"]]} />
-          <ProjectImages project="zest-zoo" shape="phone" screens={[["dashboard", "Zest Zoo workout dashboard"]]} />
-          <ProjectImages project="zest-zoo" shape="phone" screens={[["coach", "Zipi the squirrel coach"]]} />
-        </div>
-      }
+      artwork={<PhoneScene project="zest-zoo" screens={["dashboard", "coach"]} alt="Zest Zoo workout dashboard and Zipi coach on two iPhones" />}
 
       facts={[
         { label: "Project type", value: "Personal project · iOS app" },

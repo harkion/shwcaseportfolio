@@ -1,0 +1,32 @@
+.stage {
+  display: grid;
+  place-items: center;
+  background: white;
+  overflow: hidden;
+  perspective: 90rem;
+}
+
+.laptop {
+  width: min(81%, 43rem);
+  margin: min(6vw, 4rem) auto;
+  transform: rotateY(-12deg) rotateX(5deg) rotateZ(-3deg);
+  filter: drop-shadow(0 12px 10px #16233424);
+}
+
+.portrait {
+  border-radius: 1rem;
+  padding: 10% 12%;
+  perspective: 65rem;
+}
+
+.tablet {
+  width: 100%;
+  max-width: 24rem;
+  transform: rotateY(-10deg) rotateZ(-4deg);
+  filter: drop-shadow(0 10px 9px #16233430);
+}
+
+.stage:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -4px;
+}

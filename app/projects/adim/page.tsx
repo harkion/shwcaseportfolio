@@ -1,3 +1,4 @@
+import PhoneScene from "../../components/PhoneScene";
 import ProjectImages from "../../components/ProjectImages";
 import type { Metadata } from "next";
 import CaseStudy, { CaseChapter } from "../../components/CaseStudy";
@@ -10,16 +11,10 @@ export const metadata: Metadata = {
 export default function AdimPage() {
   return (
     <CaseStudy href="/projects/adim" endDepth={80}
-      artwork={
-        <div className="device-hero">
-          <ProjectImages project="adim" shape="phone" screens={[["lesson", "Dutch phrase practice in Turkish"]]} />
-          <ProjectImages project="adim" shape="tablet" screens={[["garden", "Flower collection on iPad"]]} />
-          <ProjectImages project="adim" shape="phone" screens={[["badge", "First lesson badge"]]} />
-        </div>
-      }
+      artwork={<PhoneScene project="adim" screens={["feedback", "first-lesson"]} alt="A correct answer and the first lesson badge in Adim on two iPhones" />}
       media={<ProjectImages project="adim" shape="phone" screens={[
-          ["lesson","Filiz responds to a Dutch phrase matched to its Turkish meaning","Filiz gives feedback in Turkish after an answer."],
-          ["badge","First-step badge and a Dutch phrase on the completion screen","The first badge appears alongside a phrase from the lesson."],
+          ["dashboard","Dutch lessons with the next activity above the A1 list","Devam et takes the learner straight to the next lesson."],
+          ["first-lesson","Merhaba, dünya lesson completed with the İlk adım badge","The first lesson earns İlk adım (First step)."],
         ]} />}
       facts={[
         { label: "Project type", value: "Personal project" },
@@ -42,11 +37,23 @@ export default function AdimPage() {
         </div>
         <h3>Feedback in Turkish</h3>
         <p>I gave Filiz, the lesson guide, a Turkish voice and small gestures. I kept her painted expression and dropped the lip animation. In the Dutch lessons, a correct answer, a completed lesson and a new badge now have distinct reactions. I’m still checking how noticeable the sounds and animations are on iPad.</p>
+        <h3>Listening and matching cards</h3>
+        <ProjectImages project="adim" shape="phone" carousel="Practice and matching cards" screens={[
+          ["practice","Pratik with a Dutch sentence and its Turkish translation","Pratik lets my mother replay a sentence at normal speed or slow it down."],
+          ["cards","Kartlar topic selection with three difficulty levels","In Kartlar, she can choose a topic and start with three, five or eight pairs."],
+          ["matching","Eşini bul with three pictures and three Dutch phrases","She taps a picture and its Dutch phrase, like the suitcase and “Ik heb één koffer.”"],
+        ]} />
       </CaseChapter>
       <CaseChapter id="development" depth={60} label="Development notes" title="A flower for each practice day">
         <p>In the current SwiftUI build, a small orchid sits under each date in the weekly and monthly calendars. An outline marks a day without practice. Completing a lesson fills the petals with purple.</p>
+        <ProjectImages project="adim" shape="phone" carousel="Lesson feedback and achievements" screens={[
+          ["feedback","Adim confirms that Hallo means Merhaba","Filiz gives feedback in Turkish after a correct answer."],
+          ["badges","Gelişimim showing the earned İlk adım badge and the next milestones","Gelişimim keeps the first badge alongside the next milestones."],
+        ]} />
+        <h3>From lesson to progress on iPad</h3>
         <ProjectImages project="adim" shape="tablet" carousel="Adim on iPad" screens={[
-          ["completion","Turkish lesson summary with Filiz, a badge and the phrase Ik ben moe","iPad preview: a learner can revisit a phrase before continuing."],
+          ["ipad-completion","Completed Dutch lesson on iPad with the next lesson available","The summary brings back “Hallo” before offering the next lesson."],
+          ["ipad-badges","Gelişimim on iPad with the first orchid and İlk adım badge","The calendar and badge collection show what one lesson changed."],
           ["garden","Nine labelled flowers in the Turkish flower collection","iPad preview: the collection shows the flowers a learner can discover."],
         ]} />
       </CaseChapter>

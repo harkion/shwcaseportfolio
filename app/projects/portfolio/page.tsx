@@ -1,4 +1,5 @@
 import ProjectImages from "../../components/ProjectImages";
+import DeviceScene from "../../components/DeviceScene";
 import type { Metadata } from "next";
 import CaseStudy, { CaseChapter } from "../../components/CaseStudy";
 
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 export default function PortfolioPage() {
   return (
     <CaseStudy href="/projects/portfolio"
+      artwork={<DeviceScene src="/projects/portfolio/portfolio-preview.png" alt="Fahri Can Genc portfolio homepage on a MacBook" />}
       facts={[
         { label: "Project type", value: "Personal project" },
         { label: "Stack", value: "Next.js · TypeScript · Plain CSS · Motion" },
