@@ -44,18 +44,31 @@ html { scroll-padding-top: 56px; }
 .section-label::before { content:""; width:20px; height:1px; background:currentColor; }
 .hero {
   min-height:calc(100svh - 56px); padding-block:clamp(2.5rem,5vw,3.5rem) 2rem;
-  background:url(/tidal/Vector.svg) 64.35% 20.14% / 2.66% 4.18% no-repeat,
-    url(/tidal/Vector1.svg) 74.66% 15.23% / 3.08% 4.34% no-repeat,
-    url(/tidal/Vector2.svg) 83.45% 24.79% / 2.8% 4.39% no-repeat,
-    url(/tidal/Vector3.svg) 60.95% 13.78% / 2.24% 3.98% no-repeat,
-    url(/tidal/Vector4.svg) 92.17% 18.67% / 2.66% 4.29% no-repeat,
-    url(/tidal/Vector7.svg) 0% 41.67% / 100% 1.37% no-repeat,
-    url(/tidal/Vector8.svg) 0% 50.92% / 100% 1.6% no-repeat,
-    url(/tidal/Vector9.svg) 0% 60.07% / 100% 1% no-repeat,
-    url(/tidal/Vector10.svg) 0% 69.34% / 100% 0.91% no-repeat,
-    url(/tidal/Vector11.svg) 68.28% 39.85% / 2.15% 13.47% no-repeat,
-    url(/tidal/Vector12.svg) 73.84% 38.73% / 1.81% 12.44% no-repeat,
-    url(/tidal/Vector13.svg) 79.75% 40.54% / 1.95% 14.38% no-repeat, radial-gradient(ellipse at 90% 0%, #45bdd810, transparent 38%);
+  position:relative;
+  isolation:isolate;
+  background:radial-gradient(ellipse at 90% 0%, #45bdd810, transparent 38%);
+}
+.hero-water { position:absolute; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
+.hero-water canvas { position:relative; z-index:1; width:100%; height:100%; display:block; }
+.hero-water > span {
+  position:absolute; width:clamp(16px,2.7vw,50px); aspect-ratio:1;
+  background:center / contain no-repeat;
+}
+.hero-water > span:nth-of-type(1) { left:63%; top:19%; background-image:url(/tidal/Vector.svg); }
+.hero-water > span:nth-of-type(2) { left:74%; top:14%; background-image:url(/tidal/Vector1.svg); }
+.hero-water > span:nth-of-type(3) { left:82%; top:21%; background-image:url(/tidal/Vector2.svg); }
+.hero-water > span:nth-of-type(4) { left:60%; top:13%; background-image:url(/tidal/Vector3.svg); }
+.hero-water > span:nth-of-type(5) { left:91%; top:17%; background-image:url(/tidal/Vector4.svg); }
+@media (prefers-reduced-motion:no-preference) {
+  .hero-water > span { animation:drop-drift 5s ease-in-out infinite alternate; }
+  .hero-water > span:nth-of-type(2) { animation-duration:6s; animation-delay:-5s; }
+  .hero-water > span:nth-of-type(3) { animation-delay:-8s; }
+  .hero-water > span:nth-of-type(4) { animation-duration:7s; animation-delay:-3s; }
+  .hero-water > span:nth-of-type(5) { animation-delay:-6s; }
+  @keyframes drop-drift {
+    from { transform:translate(-3px,6px) rotate(-8deg); }
+    to { transform:translate(5px,-8px) rotate(9deg); }
+  }
 }
 .hero-title { font-size:clamp(4rem,12.5vw,10.5rem); font-weight:800; letter-spacing:-.04em; line-height:.9; text-transform:uppercase; margin:0 0 .32em; }
 .hero-title span { display:block; position:relative; }
@@ -79,15 +92,15 @@ html { scroll-padding-top: 56px; }
 .cta,.actions .cta { display:inline-flex; align-items:center; gap:.75rem; padding:.7rem 1.3rem; background:var(--accent); color:var(--background); border-radius:8px; font-size:.875rem; font-weight:600; text-decoration:none; }
 .cta::after,.project-content a::after { content:""; width:13px; height:13px; background:url(/tidal/Icon.svg) center/contain no-repeat; }
 #about .cta::after { background-image:url(/tidal/Icon2.svg); }
-.scroll { display:block; width:fit-content; margin-top:2rem; border-left:1px solid var(--accent); padding:.55rem .8rem; color:var(--text-secondary); text-decoration:none; }
+.scroll { display:flex; flex-direction:column; align-items:center; gap:.5rem; width:fit-content; margin:clamp(2rem,5svh,4rem) auto 0; padding:.25rem .8rem; color:var(--text-secondary); text-decoration:none; }
+.scroll::after { content:""; width:1px; height:24px; background:var(--accent); }
 #work { background:var(--depth-20); padding-top:5rem; }
 #work > p { margin:2rem 0 0; }
-#about { background:url(/tidal/Vector14.svg) 25.01% 13.96% / 122.23% 2.62% no-repeat,
-    url(/tidal/Vector15.svg) 25.01% 39.45% / 122.23% 2.15% no-repeat,
-    url(/tidal/Vector16.svg) 25.01% 64.74% / 122.23% 1.91% no-repeat,
-    url(/tidal/Vector17.svg) 25.01% 89.89% / 122.23% 1.67% no-repeat,var(--depth-50); }
+#about,#contact { position:relative; isolation:isolate; }
+#about { background:var(--depth-50); }
+#contact { background:var(--depth-100); color:var(--text-on-depth-100); }
 #about p,#contact h2 { font:700 clamp(1.75rem,3vw,2.5rem)/1.2 var(--heading); letter-spacing:-.035em; color:inherit; max-width:44rem; margin:0 0 2.5rem; }
-#contact,.case-onward { background:url(/tidal/Vector18.svg) 32.55% 18.94% / 135.21% 2.27% no-repeat,
+.case-onward { background:url(/tidal/Vector18.svg) 32.55% 18.94% / 135.21% 2.27% no-repeat,
     url(/tidal/Vector19.svg) 32.55% 40.9% / 135.21% 1.86% no-repeat,
     url(/tidal/Vector20.svg) 32.55% 62.71% / 135.21% 1.64% no-repeat,
     url(/tidal/Vector21.svg) 32.55% 84.43% / 135.21% 1.44% no-repeat,var(--depth-100); color:var(--text-on-depth-100); }
@@ -102,8 +115,26 @@ html { scroll-padding-top: 56px; }
   .hero-title span:nth-child(2) { animation-delay:.26s; }
   .hero-title span:last-child { animation-delay:.4s; }
   .hero-title span:first-child::before { animation:ripple 2.2s ease-in-out .65s backwards; }
+  .hero-title i {
+    position:absolute; top:100%; left:calc((100% - 100vw) / 2);
+    width:100vw; height:8px; overflow:hidden; pointer-events:none;
+  }
+  .hero-title i::after {
+    content:""; display:block; width:20%; height:100%;
+    background:linear-gradient(90deg, transparent, var(--accent), transparent) center/100% 1px no-repeat;
+    animation:ruler-sweep 9s linear infinite;
+  }
+  @keyframes ruler-sweep {
+    from { transform:translateX(-100%); }
+    to { transform:translateX(500%); }
+  }
   .hero .actions,.hero strong,.hero > p:not(.section-label) { animation:surface .45s ease-out .55s backwards; }
   .scroll { animation:surface .7s ease-out 1.2s backwards; }
+  .scroll::after { animation:scroll-down 2.2s ease-in-out 1.9s infinite; }
+  @keyframes scroll-down {
+    0%,100% { transform:translateY(0); opacity:.5; }
+    50% { transform:translateY(6px); opacity:1; }
+  }
   @keyframes surface { from { translate:0 18px; opacity:0; filter:blur(8px); } }
   @keyframes ripple {
     from { translate:0 4px; opacity:0; }

@@ -1,3 +1,4 @@
+import HeroWater from "./components/HeroWater";
 import ContactLinks, { emailHref } from "./components/ContactLinks";
 import CaseReveal from "./components/CaseReveal";
 import ProjectCard from "./components/ProjectCard";
@@ -8,9 +9,10 @@ export default function Home() {
   return (
     <main className="home-page">
         <section className="hero" aria-labelledby="hero-title">
+          <HeroWater />
           <p className="section-label"><span>0 M</span> Portfolio · 2026</p>
           <h1 id="hero-title" aria-label="Fahri Can Genc" className="hero-title">
-            <span>Fahri</span> <span>Can</span> <span>Genc</span>
+            <span>Fahri<i aria-hidden="true" /></span> <span>Can</span> <span>Genc</span>
           </h1>
           <strong>Web &amp; mobile developer</strong>
           <p>I built Flik to help people decide what to eat. With Studio Krom, my team created Night Light, a 3D street where visitors can listen to stories about nightlife in Eindhoven.</p>
@@ -57,6 +59,7 @@ export default function Home() {
         </section>
 
         <section id="about" aria-labelledby="about-title">
+          <HeroWater zone="about" />
           <h2 className="section-label" id="about-title"><span>−50 M</span> About</h2>
           <CaseReveal>
             <p>I’m Fahri Can Genc. I design and build websites and mobile apps, from the first sketch to the interactions you can try.</p>
@@ -64,6 +67,7 @@ export default function Home() {
           <Link className="cta" href="#contact">Get in touch</Link>
         </section>
         <section id="contact" aria-labelledby="contact-title">
+          <HeroWater zone="contact" />
           <p className="section-label"><span>−100 M</span> Contact</p>
           <CaseReveal><h2 id="contact-title">Have something worth building?</h2></CaseReveal>
           <p>I’m open to web and mobile projects, collaborations, and conversations about new ideas.</p>
