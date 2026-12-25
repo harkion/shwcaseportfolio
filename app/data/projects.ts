@@ -36,9 +36,9 @@ export const projects: ProjectSummary[] = [
   {
     title: "Building this portfolio",
     repository: "https://github.com/harkion/shwcaseportfolio",
-    status: "In progress · Personal project",
+    status: "Live · Personal project",
     description:
-      "I’m learning Next.js by building this portfolio. Here’s how I turned repeated card markup into one reusable component.",
+      "I built this Next.js portfolio around an ocean descent, with reusable project cards and depth markers that respond to scrolling.",
     href: "/projects/portfolio",
     logoSrc: "/projects/portfolio/portfolio-preview.png",
     previewAlt: "Portfolio hero with the name Fahri Can Genc in three staggered lines on a navy background.",
