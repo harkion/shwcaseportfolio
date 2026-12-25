@@ -1,4 +1,5 @@
 import DeviceScene from "../../components/DeviceScene";
+import DemoVideo from "../../components/DemoVideo";
 import Image from "next/image";
 
 import type { Metadata } from "next";
@@ -39,7 +40,7 @@ export default function WhoOwnsTheNightPage() {
       <CaseChapter id="experience" depth={40} label="Inside the experience" title="A street of nightlife stories">
         <figure className="street-demo">
           <div className="street-screen" data-device="wide">
-            <video controls playsInline autoPlay muted loop poster="/projects/who-owns-the-night/bar.jpg"
+            <DemoVideo autoPlay loop poster="/projects/who-owns-the-night/bar.jpg"
               src="/projects/who-owns-the-night/demo.mp4" aria-label="Night Light street walkthrough" />
           </div>
           <figcaption>Silent walkthrough: follow the lights from the station, open a story transcript and reach the story submission form.</figcaption>

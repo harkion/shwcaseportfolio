@@ -10,6 +10,17 @@ main p { max-width: 60ch; color: var(--text-secondary); }
 main > section { padding-block: clamp(4rem,8vw,7rem); border-top: 1px solid var(--border); }
 .site-header,.site-header nav,.site-footer,.actions { display:flex; align-items:center; gap:clamp(.75rem,2vw,1.75rem); }
 html { scroll-padding-top: 56px; }
+.skip-link {
+  position: fixed;
+  inset: .5rem auto auto 1rem;
+  z-index: 20;
+  padding: .6rem 1rem;
+  background: var(--background);
+}
+.skip-link:not(:focus) { transform: translateY(-160%); }
+#contact :focus-visible { outline-color: currentColor; }
+#contact .cta:focus-visible { outline-color: var(--text-on-depth-100); }
+.hero :is(.actions:focus-within, .scroll:focus) { animation: none; }
 .site-header {
   position: sticky;
   top: 0;
@@ -41,8 +52,8 @@ html { scroll-padding-top: 56px; }
 .section-label,.scroll { font:600 .625rem/1.5 var(--mono-font),monospace; text-transform:uppercase; letter-spacing:.19em; }
 .section-label { display:flex; align-items:center; gap:.75rem; color:var(--accent); margin:0 0 2.75rem; }
 .section-label span { color:var(--text-secondary); margin-right:.75rem; }
-.section-label [role="img"] { min-width:6ch; }
-#contact .section-label [role="img"] { min-width:7ch; }
+.section-label [aria-hidden] { min-width:6ch; white-space:nowrap; }
+#contact .section-label [aria-hidden] { min-width:7ch; }
 .section-label::before { content:""; width:20px; height:1px; background:currentColor; }
 .hero {
   min-height:calc(100svh - 56px); padding-block:clamp(2.5rem,5vw,3.5rem) 2rem;
@@ -104,6 +115,7 @@ html { scroll-padding-top: 56px; }
 #about p,#contact h2 { font:700 clamp(1.75rem,3vw,2.5rem)/1.2 var(--heading); letter-spacing:-.035em; color:inherit; max-width:44rem; margin:0 0 2.5rem; }
 .case-study :is(.case-intro,.case-onward) { position:relative; isolation:isolate; }
 #contact h2 { font-size:clamp(2rem,4vw,3.5rem); }
+#contact h2, #about p { text-wrap:balance; }
 #contact p,#contact span { color:inherit; }
 #contact .cta { margin-top:1rem; background:var(--text-on-depth-100); color:var(--depth-100); }
 #contact .cta::after { content:none; }

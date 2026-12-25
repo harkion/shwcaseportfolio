@@ -28,6 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`dark ${bodyFont.variable} ${mono.variable} ${heading.variable}`}>
       <body>
+        <a className="skip-link" href="#main">Skip to content</a>
         <SiteHeader />
         {children}
         <SiteFooter />

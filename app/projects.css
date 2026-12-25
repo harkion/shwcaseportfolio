@@ -97,8 +97,8 @@
 }
 
 @media (max-width: 40rem) {
-  body:has(.case-study, .previous-work) .site-header nav { gap: .25rem; }
-  body:has(.case-study, .previous-work) .site-header nav :is(a,button) {
+  .site-header nav { gap: .25rem; }
+  .site-header :is(a,button) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -106,7 +106,8 @@
     min-height: 44px;
     padding-inline: .25rem;
   }
-  :is(.case-study, .previous-work) .contact-links a, .case-study .case-repo {
+  .site-header .site-name { padding-inline:0; justify-content:start; }
+  .contact-links a, .case-study .case-repo, .actions a, #work > p a, .project-content > a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -120,10 +121,10 @@
 }
 
 @media (max-width: 23rem) {
-  body:has(.case-study, .previous-work) .site-name {
+  .site-name {
     font-size: 0;
   }
-  body:has(.case-study, .previous-work) .site-name::before {
+  .site-name::before {
     content: "FCG";
     font-size: .875rem;
   }
@@ -389,6 +390,14 @@
 
 .case-depth span {
   white-space: nowrap;
+}
+
+.case-depth span[aria-hidden] {
+  min-width: 6ch;
+}
+
+.case-onward .case-depth span[aria-hidden] {
+  min-width: 7ch;
 }
 
 .case-study h1 {

@@ -36,7 +36,7 @@ export default function ProjectCard({
         </div>
         <small>{category ?? state}</small>
         <p>{description}</p>
-        <Link aria-label={`View project: ${title}`} href={href}>View project</Link>
+        <Link aria-label={`Read case study: ${title}`} href={href}>Read case study</Link>
       </div>
     </article>
   );

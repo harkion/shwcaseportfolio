@@ -4,7 +4,7 @@ import { previousProjects } from "../data/projects";
 
 export default function PreviousWorkPage() {
   return (
-    <main className="previous-work">
+    <main id="main" tabIndex={-1} className="previous-work">
       <section aria-labelledby="previous-work-title">
         <Link className="case-back" href="/#work">← Back to selected work</Link>
 

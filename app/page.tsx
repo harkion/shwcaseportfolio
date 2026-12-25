@@ -8,7 +8,7 @@ import { projects } from "./data/projects";
 
 export default function Home() {
   return (
-    <main className="home-page">
+    <main id="main" tabIndex={-1} className="home-page">
         <section className="hero" aria-labelledby="hero-title">
           <HeroWater />
           <p className="section-label"><span>0 M</span> Portfolio · 2026</p>
@@ -16,14 +16,14 @@ export default function Home() {
             <span>Fahri<i aria-hidden="true" /></span> <span>Can</span> <span>Genc</span>
           </h1>
           <strong>Web &amp; mobile developer</strong>
-          <p>I built Flik to help people decide what to eat. With Studio Krom, my team created Night Light, a 3D street where visitors can listen to stories about nightlife in Eindhoven.</p>
-          <div className="actions"><Link className="cta" href="#work">View work</Link>
+          <p>I design and develop mobile apps and interactive websites. My work ranges from Flik, a recipe app, to Night Light, a 3D tour of Eindhoven’s nightlife built with Studio Krom.</p>
+          <div className="actions"><Link className="cta" href="#work">Explore projects</Link>
             <Link href="#about">About me</Link></div>
-          <a className="scroll" href="#work">Scroll</a>
+          <a className="scroll" href="#work" aria-label="Scroll to selected work">Scroll</a>
         </section>
 
         <section id="work" aria-labelledby="work-title">
-          <h2 className="section-label" id="work-title"><span>−20 M</span> Selected work</h2>
+          <h2 className="section-label" id="work-title"><Depth from={0} to={20} /> Selected work</h2>
 
 
           <div className="project-grid">
@@ -63,16 +63,16 @@ export default function Home() {
           <HeroWater zone="about" />
           <h2 className="section-label" id="about-title"><Depth from={20} to={50} /> About</h2>
           <CaseReveal>
-            <p>I’m Fahri Can Genc. I design and build websites and mobile apps, from the first sketch to the interactions you can try.</p>
+            <p>I work across design and development, from sketching the first user flow to refining how each interaction feels in code.</p>
           </CaseReveal>
-          <Link className="cta" href="#contact">Get in touch</Link>
+          <Link className="cta" href="#contact">Contact me</Link>
         </section>
         <section id="contact" aria-labelledby="contact-title">
           <HeroWater zone="contact" />
           <p className="section-label"><Depth from={50} to={100} /> Contact</p>
-          <CaseReveal><h2 id="contact-title">Have something worth building?</h2></CaseReveal>
-          <p>I’m open to web and mobile projects, collaborations, and conversations about new ideas.</p>
-          <a className="cta" href={emailHref}>Send an email</a>
+          <CaseReveal><h2 id="contact-title">Let’s discuss your project.</h2></CaseReveal>
+          <p>I’m open to web and mobile projects. Tell me what you’re building and who it’s for.</p>
+          <a className="cta" href={emailHref}>Email me</a>
           <ContactLinks />
         </section>
       </main>

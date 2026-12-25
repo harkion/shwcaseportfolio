@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { projects, previousProjects } from "../data/projects";
 import CaseReveal from "./CaseReveal";
+import Depth from "./Depth";
+import DemoVideo from "./DemoVideo";
 import ContactLinks from "./ContactLinks";
 
 type Fact = { label: string; value: string };
@@ -38,7 +40,7 @@ export default function CaseStudy({
   const backLabel = previous ? "Previous work" : "Selected work";
 
   return (
-    <main className="case-study">
+    <main id="main" tabIndex={-1} className="case-study">
       {artwork ?? (
         <div className={`case-hero${project.previewAlt ? " case-hero--screen" : ""}`}>
           {project.previewAlt && project.logoSrc ? (
@@ -114,7 +116,7 @@ export default function CaseStudy({
         <HeroWater zone="contact" />
         <div className="case-container">
           <p className="case-depth" id="continue-title">
-            <span>−{endDepth} M</span> Continue exploring
+            <Depth from={endDepth - 20} to={endDepth} /> Continue exploring
           </p>
           <nav className="case-columns case-navigation" aria-label="Project navigation">
             {[
@@ -167,7 +169,7 @@ export function CaseChapter({
     >
       <div className="case-container">
         <p className="case-depth">
-          <span>−{depth} M</span> {label}
+          <Depth from={depth - 20} to={depth} /> {label}
         </p>
         <CaseReveal>
           <h2 id={`${id}-title`} className="case-chapter-title">
@@ -222,20 +224,16 @@ export function CaseVideo({
 }) {
   return (
     <div className="video-device" data-device="phone">
-      <video
+      <DemoVideo
         className="project-video"
-        controls
         autoPlay={autoPlay}
         loop
-        muted
-        playsInline
-        preload={autoPlay ? "auto" : "none"}
         src={src}
         poster={poster}
         aria-label={label}
       >
         <a href={src}>Open {label}</a>
-      </video>
+      </DemoVideo>
     </div>
   );
 }
