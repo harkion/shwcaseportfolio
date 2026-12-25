@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fahri Can Genc · Web & Mobile Developer
 
-## Getting Started
+[Visit my portfolio](https://www.fahricangenc.com/) · [Read how I built it](https://www.fahricangenc.com/projects/portfolio)
 
-First, run the development server:
+I built this portfolio to show how I design and develop websites and mobile apps. Each case study walks through a project using screenshots, device mockups and notes on the decisions behind the interface.
 
-```bash
+![Fahri Can Genc above a wave pattern on a navy background](public/social/home.png)
+
+## Explore the work
+
+- [Flik](https://www.fahricangenc.com/projects/flik) — A recipe app that turns a quick mood check into a meal suggestion.
+- [Night Light](https://www.fahricangenc.com/projects/who-owns-the-night) — An interactive 3D street where visitors can listen to stories about Eindhoven nightlife, created with Studio Krom.
+- [Adim](https://www.fahricangenc.com/projects/adim) — A SwiftUI app I’m building to help my Turkish-speaking mother practise Dutch and English.
+- [Building this portfolio](https://www.fahricangenc.com/projects/portfolio) — How I used Next.js to turn repeated layouts into reusable components.
+
+[Previous work](https://www.fahricangenc.com/previous-work) includes [Zest Zoo](https://www.fahricangenc.com/projects/zest-zoo), a fitness app with animal coaches, and [Sociality](https://www.fahricangenc.com/projects/game-companion), a game companion with a live text-size preview.
+
+## Design and development
+
+The homepage follows a descent from the ocean surface to the contact section at −100 m. Waves, scroll-linked depth markers and subtle heading reveals carry the theme through the site. The interface supports light and dark themes and respects reduced-motion preferences.
+
+Built with Next.js 16 (App Router), React 19, TypeScript, CSS and Motion. Vercel hosts the site and Cloudflare manages DNS.
+
+## Run locally
+
+From the repository root, using Node.js 20.9 or later and npm:
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000). The [development-only preview gallery](http://localhost:3000/social-preview) shows the social image, public URL, title and description for each of the eight public pages.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To lint the code and test a production build, stop the development server and run:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```sh
+npm run lint
+npm run build
+npm start
+```
 
-## Learn More
+## Update the portfolio
 
-To learn more about Next.js, take a look at the following resources:
+| To change | Edit |
+| --- | --- |
+| Homepage and previous work | [app/page.tsx](app/page.tsx) and [app/previous-work/page.tsx](app/previous-work/page.tsx) |
+| Project cards and ordering | [app/data/projects.ts](app/data/projects.ts) |
+| Case studies and screenshots | [app/projects/](app/projects/) and [public/projects/](public/projects/) |
+| Shared layouts, device frames and motion | [app/components/](app/components/) |
+| Page titles, descriptions and canonical domain | [app/seo.ts](app/seo.ts) |
+| Social preview artwork | [public/social/](public/social/) — 1200 × 630 PNGs named by page key |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+When adding a case study, add its metadata to `pages` in [app/seo.ts](app/seo.ts) and call `pageMetadata` with the same key in the route. The [sitemap](app/sitemap.ts) and preview gallery use that list, so check both before publishing.
