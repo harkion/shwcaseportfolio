@@ -1,13 +1,10 @@
 import Image from "next/image";
 import ScreenCarousel from "../../components/ScreenCarousel";
 import ProjectImages from "../../components/ProjectImages";
-import type { Metadata } from "next";
+import { pageMetadata } from "../../seo";
 import CaseStudy, { CaseChapter, CaseVideo } from "../../components/CaseStudy";
 
-export const metadata: Metadata = {
-  title: "Flik | Fahri Can Genc",
-  description: "How I designed and built Flik, a mobile app that helps people decide what to eat.",
-};
+export const metadata = pageMetadata("flik");
 
 // Window each original design board to a single screen, in source pixels.
 function DesignScreens({ board, slides }: {

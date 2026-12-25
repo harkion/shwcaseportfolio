@@ -1,12 +1,9 @@
 import ProjectImages from "../../components/ProjectImages";
 import DeviceScene from "../../components/DeviceScene";
-import type { Metadata } from "next";
+import { pageMetadata } from "../../seo";
 import CaseStudy, { CaseChapter } from "../../components/CaseStudy";
 
-export const metadata: Metadata = {
-  title: "Building this portfolio | Fahri Can Genc",
-  description: "Learning Next.js, TypeScript, plain CSS, and reusable components through this portfolio.",
-};
+export const metadata = pageMetadata("portfolio");
 
 export default function PortfolioPage() {
   return (

@@ -1,12 +1,9 @@
 import PhoneScene, { AdimHands } from "../../components/PhoneScene";
 import ProjectImages from "../../components/ProjectImages";
-import type { Metadata } from "next";
+import { pageMetadata } from "../../seo";
 import CaseStudy, { CaseChapter } from "../../components/CaseStudy";
 
-export const metadata: Metadata = {
-  title: "Adim | Fahri Can Genc",
-  description: "An in-progress SwiftUI language-learning app for my Turkish-speaking mother.",
-};
+export const metadata = pageMetadata("adim");
 
 export default function AdimPage() {
   return (

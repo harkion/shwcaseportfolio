@@ -2,13 +2,10 @@ import DeviceScene from "../../components/DeviceScene";
 import DemoVideo from "../../components/DemoVideo";
 import Image from "next/image";
 
-import type { Metadata } from "next";
+import { pageMetadata } from "../../seo";
 import CaseStudy, { CaseChapter } from "../../components/CaseStudy";
 
-export const metadata: Metadata = {
-  title: "Night Light | Fahri Can Genc",
-  description: "A team project with Studio Krom exploring nightlife stories through a 3D street.",
-};
+export const metadata = pageMetadata("who-owns-the-night");
 
 function StreetScreen({ scene, alt }: {
   scene: "bar" | "station" | "story" | "alley";

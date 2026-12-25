@@ -5,10 +5,20 @@ import CaseReveal from "./components/CaseReveal";
 import ProjectCard from "./components/ProjectCard";
 import Link from "next/link";
 import { projects } from "./data/projects";
+import { origin, pageMetadata, pages } from "./seo";
+
+export const metadata = pageMetadata("home");
 
 export default function Home() {
   return (
     <main id="main" tabIndex={-1} className="home-page">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ProfilePage",
+          url: origin,
+          name: pages.home.title,
+          mainEntity: { "@type": "Person", name: "Fahri Can Genc", jobTitle: "Web & Mobile Developer", url: origin },
+        }) }} />
         <section className="hero" aria-labelledby="hero-title">
           <HeroWater />
           <p className="section-label"><span>0 M</span> Portfolio · 2026</p>

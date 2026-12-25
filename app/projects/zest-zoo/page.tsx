@@ -1,12 +1,9 @@
 import PhoneScene from "../../components/PhoneScene";
 import ProjectImages from "../../components/ProjectImages";
-import type { Metadata } from "next";
+import { pageMetadata } from "../../seo";
 import CaseStudy, { CaseChapter, CaseVideo } from "../../components/CaseStudy";
 
-export const metadata: Metadata = {
-  title: "Zest Zoo | Fahri Can Genc",
-  description: "A personal SwiftUI fitness app exploring a five-question coach quiz and three animal-themed interfaces.",
-};
+export const metadata = pageMetadata("zest-zoo");
 
 export default function ZestZooPage() {
   return (

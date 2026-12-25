@@ -1,12 +1,9 @@
 import PhoneScene from "../../components/PhoneScene";
 import ScreenCarousel from "../../components/ScreenCarousel";
-import type { Metadata } from "next";
+import { pageMetadata } from "../../seo";
 import CaseStudy, { CaseChapter } from "../../components/CaseStudy";
 
-export const metadata: Metadata = {
-  title: "Game companion app | Fahri Can Genc",
-  description: "My work on game flows, Settings, and a live text-size preview in a group project.",
-};
+export const metadata = pageMetadata("game-companion");
 
 export default function GameCompanionPage() {
   return (

@@ -1,6 +1,9 @@
 import Link from "next/link";
 import ProjectCard from "../components/ProjectCard";
 import { previousProjects } from "../data/projects";
+import { pageMetadata } from "../seo";
+
+export const metadata = pageMetadata("previous-work");
 
 export default function PreviousWorkPage() {
   return (
